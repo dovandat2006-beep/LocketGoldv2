@@ -13,8 +13,8 @@ DOMAIN,us-central1-locket-4252a.cloudfunctions.net,DIRECT
 DOMAIN,locket-local.test,DIRECT
 
 [Script]
-LocketClientCache = type=http-request,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/(locket-4252a|641029076083)/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=request,script-path=locket-client-1.2.1.js,timeout=3
-LocketClientResponse = type=http-response,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/(locket-4252a|641029076083)/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=response-local,requires-body=1,max-size=524288,script-path=locket-client-1.2.1.js,timeout=3
+LocketClientCache = type=http-request,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/(locket-4252a|641029076083)/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=request,script-path=https://raw.githubusercontent.com/dovandat2006-beep/LocketGoldv2/a428eccea7015356db291e654c125a3da2cff4e0/scripts/locket-client.js,timeout=3
+LocketClientResponse = type=http-response,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/(locket-4252a|641029076083)/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=response-local,requires-body=1,max-size=524288,script-path=https://raw.githubusercontent.com/dovandat2006-beep/LocketGoldv2/a428eccea7015356db291e654c125a3da2cff4e0/scripts/locket-client.js,timeout=3
 LocketLocalImage = type=http-request,pattern=^https://(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)/generateFilteredImage/?(\?[^#\s]*)?$,argument={{{token}}},requires-body=1,max-size=65536,script-path=https://raw.githubusercontent.com/dovandat2006-beep/LocketGoldv2/ceccb90f97ed51833f6579af9905694ca02deaec/scripts/locket-local.js,timeout=60
 
 [MITM]
