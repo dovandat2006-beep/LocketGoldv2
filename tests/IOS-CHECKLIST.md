@@ -6,6 +6,24 @@ Commit nguồn: ___ | SHA-256 script cài đặt: ___ | Kết luận: **PENDING*
 
 Không ghi serial, Apple ID, tài khoản, mật khẩu, token, cookie hoặc IP công khai. Điền PASS/FAIL kèm mô tả tổng hợp; đừng đánh dấu PASS dựa vào Node.js.
 
+## Bản Mac riêng 1.2.0 — LocketLocal.module
+
+Theo lựa chọn 3: không AI cloud. Mac cần chạy backend trên LAN riêng; xem LOCAL.md. Không bật cùng Locket.module/LocketLab.module. Mọi mục dưới đây còn **PENDING**.
+
+| Kiểm tra | Tiêu chí |
+| --- | --- |
+| Module/pin | Ba hook, cùng một owner xử lý Firebase; script thuộc repo cá nhân, đủ SHA/hash, không URL main |
+| Token | Token Mac riêng nhập tại thiết bị; không token Locket/API key; không xuất vào log/chat/Git |
+| DNS/TLS | Host mapping tới Mac, CA backend đúng SAN/hạn; không MITM backend hoặc bỏ TLS verification |
+| Catalog | Hiện đúng bốn preset riêng, không tải asset của người khác; không xem UI như bằng chứng capture |
+| AI | Có output mới từ model local, app nhận URL LAN và hiển thị ảnh; không chỉ response giả trong test |
+| Photobooth | App gửi bốn nguồn ảnh thật, đúng thứ tự; một ảnh phải báo lỗi thay vì lặp giả |
+| Backend/model tắt | Hook chạy trả lỗi; không chủ động gửi yêu cầu sang AI cloud |
+| Budget | Đo toàn bộ capture → inference → ảnh trong app; không dùng thời gian unit/model để kết luận timeout app |
+| URL LAN | Xác minh chính client đọc output; nếu server Locket phải tải URL LAN thì ghi không tương thích, không tự mở tunnel |
+| Dữ liệu | Dùng ảnh tổng hợp không nhạy cảm, không xuất URL có signed query hoặc capability token |
+| Rollback | Tắt module/MITM trước khi dùng app khác, dừng backend, gỡ Host/CA riêng khi xong; cache có thể còn |
+
 ## Bản client 1.1.0 — Locket.module
 
 Người dùng đã chọn thử trên cấu hình riêng và tắt trước khi dùng app khác. Không bật bản client cùng lab. Không kiểm tra bằng cách đăng nhập ngân hàng khi MITM đang bật.

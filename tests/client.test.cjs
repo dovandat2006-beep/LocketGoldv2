@@ -267,7 +267,7 @@ test('client module has exact host scope, bounded scripts and owned pinned/local
             assert.equal(fields.argument, 'request');
             assert.equal(fields['requires-body'], undefined);
         }
-        assert.match(fields['script-path'], /^(?:locket-client-1\.1\.0\.js|https:\/\/raw\.githubusercontent\.com\/dovandat2006-beep\/LocketGoldv2\/[0-9a-f]{40}\/scripts\/locket-client\.js)$/);
+        assert.match(fields['script-path'], /^(?:locket-client-1\.2\.0\.js|https:\/\/raw\.githubusercontent\.com\/dovandat2006-beep\/LocketGoldv2\/[0-9a-f]{40}\/scripts\/locket-client\.js)$/);
         paths.push(fields['script-path']);
     }
     assert.equal(paths[0], paths[1]);

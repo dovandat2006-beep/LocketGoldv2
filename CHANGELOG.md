@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 — 2026-12-02
+
+- Theo lựa chọn xử lý hoàn toàn trên máy riêng, thêm `LocketLocal.module`, image hook, HTTPS backend LAN, Photobooth strip/grid bốn ảnh và SD-Turbo image-to-image chạy bằng Metal trên Mac.
+- Bản base vẫn không có backend ảnh; bản local dùng cùng chủ sở hữu xử lý Firebase để không có response hook chồng lấn. Thêm catalog riêng, không asset/AI service/YouTube từ nguồn ngoài.
+- Khóa dependency bằng hash và model bằng commit/SHA-256; chỉ safetensors, local files và inference offline. Runtime/model/token/TLS/proof nằm trong `.local-ai/` và bị loại khỏi Git.
+- Xác thực token riêng, giới hạn ảnh/tác vụ/output, xử lý ảnh trong RAM, không log, TTL output, chống SSRF/DNS rebinding/redirect và loại EXIF. Lỗi trong image hook không chủ động chuyển sang AI cloud.
+- Kiểm thử Photobooth/HTTPS/ảnh tổng hợp; model thật đã tạo ảnh trong khi socket outbound Python bị chặn. Profile 512 px chậm; profile 256 px dùng attention chuẩn tạo ảnh hợp lệ trong khoảng 1,20–3,68 giây ở lần đo.
+- Chưa xác minh UI/capture bốn ảnh/TLS/response bridge/timeout trên iPhone. Không tuyên bố Photobooth hoặc AI trong ứng dụng Locket đã hoạt động.
+
 ## 1.1.0 — 2026-12-02
 
 - Theo yêu cầu mới, thêm `Locket.module` và `scripts/locket-client.js` để can thiệp response phía client trên endpoint thật, thay vì chỉ lab.

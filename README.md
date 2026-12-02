@@ -1,6 +1,8 @@
-# Locket Personal Module 1.1.0
+# Locket Personal Module 1.2.0
 
 Bản Shadowrocket can thiệp **response phía client của Locket**, tương tự cơ chế trong module tham khảo bạn cung cấp. `Locket.module` hiện là bản client; bản giả lập ban đầu được giữ tại [LocketLab.module](LocketLab.module) và [LAB.md](LAB.md).
+
+Theo lựa chọn 3, đã thêm **[LocketLocal.module](LocketLocal.module)** và [hướng dẫn Photobooth + AI trên Mac](LOCAL.md). Bản này thay thế module base khi cần xử lý ảnh; không bật hai bản cùng lúc. Cần Mac chạy backend riêng, token riêng và HTTPS nội bộ. Không có API AI cloud hoặc phí API. Model đã chạy thật với ảnh tổng hợp, nhưng tích hợp chụp trong Locket vẫn chưa xác minh trên iPhone.
 
 **Chưa kiểm thử trên iPhone.** Kiểm thử Node.js chỉ chứng minh biến đổi JSON/header và các guard. Không tạo giao dịch App Store, không cấp quyền Gold trên server, không xác nhận quay/gửi video 60 giây hoặc ghi/phát âm thanh thành công.
 
@@ -18,11 +20,11 @@ Một số tính năng có thể vẫn bị chặn bởi SDK, bản build, cache
 
 Bạn đã chọn **cho phép MITM hostname dùng chung trong cấu hình thử riêng, tắt khi dùng app khác**. Hai hostname là `api.revenuecat.com` và `firebaseremoteconfig.googleapis.com`; không wildcard. Dù guard không sửa JSON app khác, TLS tới cùng hostname vẫn có thể bị MITM và gặp lỗi pinning. Không có cam kết cô lập theo app. Tắt/chuyển về cấu hình thường trước khi dùng ngân hàng hoặc app cá nhân khác.
 
-Không tích hợp YouTube, OpenAI, tunnel, backend AI, danh mục ảnh/Photobooth của người khác, analytics hoặc quảng cáo giới thiệu. Runtime không có API gửi mạng, storage, notification, log, eval hoặc loader. **Photobooth/ghép bốn ảnh không được triển khai trong bản này** vì nguồn tham khảo cần gửi ảnh tới backend; không phù hợp phạm vi dữ liệu đã giữ lại.
+**Module base Locket.module** không tích hợp YouTube, OpenAI, tunnel, backend ảnh, analytics hoặc quảng cáo giới thiệu; script base không có API gửi mạng/storage/log. **LocketLocal.module** bổ sung backend riêng trên Mac, hai bố cục Photobooth và hai preset AI local. Xem [LOCAL.md](LOCAL.md) về phạm vi ảnh, model, thời gian chờ và cấu hình. Không dùng backend hay asset/catalog của người khác.
 
 ## Cài trên Shadowrocket
 
-1. Đọc [SECURITY.md](SECURITY.md), kiểm tra `SHA256SUMS`, dùng cấu hình thử mới không có module/proxy khác. Chỉ bật bản client hoặc lab, không bật hai bản cùng lúc.
+1. Đọc [SECURITY.md](SECURITY.md), kiểm tra `SHA256SUMS`, dùng cấu hình thử mới không có module/proxy khác. Chỉ bật **một** trong base client, local hoặc lab.
 2. Vào Config → Modules → `+`, nhập Raw URL `Locket.module` từ commit đã kiểm tra trong repository cá nhân:
 
    `https://raw.githubusercontent.com/dovandat2006-beep/LocketGoldv2/<FULL_COMMIT_SHA>/Locket.module`
@@ -38,7 +40,7 @@ Tên menu có thể khác tùy bản Shadowrocket. Nếu TLS, parser hoặc scri
 
 ### Cài script hoàn toàn cục bộ
 
-Chạy `npm run verify`, chép `scripts/locket-client.js` thành `locket-client-1.1.0.js` vào vùng script cục bộ mà app hỗ trợ. Trong bản module cài trên máy, thay cả hai `script-path` bằng đường dẫn file đó và so SHA-256 với dòng nguồn trong `SHA256SUMS`. Bản local không cần tải script từ GitHub. Nếu UI yêu cầu đường dẫn nội bộ đầy đủ, chọn file để lấy đường dẫn; không dùng đường dẫn macOS.
+Chạy `npm run verify`, chép `scripts/locket-client.js` thành `locket-client-1.2.0.js` vào vùng script cục bộ mà app hỗ trợ. Trong bản module cài trên máy, thay cả hai `script-path` bằng đường dẫn file đó và so SHA-256 với dòng nguồn trong `SHA256SUMS`. Bản cài file không cần tải script từ GitHub. Nếu UI yêu cầu đường dẫn nội bộ đầy đủ, chọn file để lấy đường dẫn; không dùng đường dẫn macOS. Với LocketLocal.module, cài thêm `scripts/locket-local.js` thành `locket-local-1.2.0.js` và đổi hook ảnh tương ứng.
 
 ## Kiểm tra trên máy tính
 
@@ -61,7 +63,7 @@ Test dùng fixture tổng hợp và HTTPS loopback, không gọi RevenueCat/Fire
 | Clip vẫn ngắn | App không đọc các cờ/alias này, bản build giới hạn, hoặc server kiểm soát duration |
 | Không có tiếng | Quyền microphone iOS, audio session/track/codec, app/server chưa hỗ trợ; script không cấp quyền OS |
 | Firebase không đổi | Chỉ có `NO_CHANGE`/body thiếu entries: script chủ động giữ nguyên để không phá snapshot; chờ app fetch đầy đủ, không nới guard |
-| Photobooth không xuất hiện | Bản này không cài catalog/backend ghép ảnh của nguồn tham khảo |
+| Photobooth/AI không xuất hiện | Chọn LocketLocal.module và làm theo LOCAL.md; chưa chứng minh catalog/capture tương thích bản app |
 | App khác lỗi mạng | Tắt cấu hình thử/MITM ngay; hostname chung không cô lập TLS theo app |
 
 ## Cập nhật repository và kiểm tra tính toàn vẹn

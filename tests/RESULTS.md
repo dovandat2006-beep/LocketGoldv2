@@ -1,5 +1,17 @@
 # Báo cáo kiểm thử
 
+## Bản riêng trên Mac 1.2.0
+
+Ngày: 02/12/2026. Mac ARM64, RAM 8 GB, Python 3.10.22, Pillow 11.3.0, Torch 2.8.0/MPS, Diffusers 0.36.0. Trọng số SD-Turbo được pin commit và kiểm tra đủ SHA-256, không dùng remote custom code.
+
+- **Backend: 18/18 PASS**, dùng HTTPS loopback và dữ liệu ảnh tổng hợp. Kiểm tra auth/Host, pixel và thứ tự bốn ảnh, PNG/JPEG/WebP, loại EXIF, JSON/encoding/schema sai, một ảnh không bị lặp thành bốn, SSRF/DNS rebinding/redirect, giới hạn/output expiry/model integrity, busy và thiếu model. Model giả trong test HTTP chỉ chứng minh hợp đồng API, không tính là inference AI thật.
+- **Model thật, profile 256 px:** chạy `local/smoke_ai.py` ngoài sandbox GPU, trong khi `socket.socket.connect` và `socket.create_connection` của Python bị chặn. Watercolor **3,68 s**, ink **1,20 s**, tổng load + hai tác vụ **17,69 s**. Hai output hợp lệ 256×256, khác input, đã xem trực quan; chỉ dùng hình học tổng hợp, không dùng ảnh cá nhân. Proof ở `.local-ai/proof/ai-proof.json` và PNG local, không đưa lên GitHub.
+- Profile thử ban đầu 512 px tạo được ảnh nhưng mất 112,33/186,86 s. Một lần thử 256 px với attention slicing cho ảnh constant/NaN và bị guard từ chối, không tính PASS. Profile phát hành dùng attention chuẩn của PyTorch, 256 px và một denoise step hiệu dụng. Không chạy model lớn/512 cùng test khác trên máy 8 GB.
+- **JavaScript: 131/131 PASS**, gồm 11 ca local hook/catalog mới và 120 ca hồi quy. Kiểm tra endpoint local cố định, không forward header/token Locket, lỗi không chủ động fall through, timeout/late callback, schema/URL không nhận diện và không có hook Firebase chồng lấn.
+- **HTTPS + model thật: PASS** với ảnh ngôi nhà tổng hợp được gửi base64 tới backend loopback có token/TLS, đọc lại output PNG 256×256 không EXIF. Request **2,38 s**, tổng load + request **15,13 s**. Chặn kết nối TCP không phải loopback của Python trong giai đoạn request; không dùng ảnh cá nhân. Server được dừng và output RAM được xóa khi proof xong.
+
+Chưa có kiểm chứng iPhone: catalog, bốn lần capture, body/schema native, callback response, TLS trust/DNS backend và timeout app. Tốc độ trên Mac không chứng minh app Locket dùng được. Photobooth/AI local không cấp quyền Gold server.
+
 ## Bản client 1.1.0 và hồi quy lab
 
 Môi trường: macOS, Node.js v26.3.0, OpenSSL hệ thống. Lệnh: `npm test` với quyền mở loopback. **Bản module đã pin script: 120 tests, 120 pass, 0 fail, 0 skipped** (39 ca client mới và 81 ca hồi quy).

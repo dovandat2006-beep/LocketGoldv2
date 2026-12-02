@@ -1,4 +1,16 @@
-# Chính sách bảo mật — Locket Personal Module 1.1.0
+# Chính sách bảo mật — Locket Personal Module 1.2.0
+
+## Bổ sung xử lý riêng trên Mac theo lựa chọn 3
+
+`LocketLocal.module` là bản đầy đủ thay cho base/lab khi dùng Photobooth và AI. Người dùng đã chọn mọi xử lý ảnh/AI trên máy riêng. Không dùng OpenAI/API cloud, tunnel hoặc backend của nguồn tham khảo. Xem [LOCAL.md](LOCAL.md). Các mô tả script không có I/O ở phần dưới áp dụng **bản base**, không phải image hook riêng.
+
+- Image hook chỉ POST tới origin cố định `https://locket-local.test:9443`, không nhận endpoint từ request. Chỉ chuyển preset riêng và URL ảnh, không chuyển header/token đăng nhập Locket, user ID hoặc prompt tự do. Token kết nối là bí mật riêng 32 byte, lưu trên Mac với quyền owner-only và nhập trực tiếp vào tham số module trên iPhone; tắt iCloud sync nếu cần.
+- Backend chỉ bind loopback hoặc IP LAN cụ thể, xác minh Host và bearer token, giới hạn một tác vụ/tám kết nối. Không public IP, wildcard bind, proxy/tunnel hoặc CORS. TLS phải được tin cậy đúng CA/SAN, không skip verification. Không MITM hostname backend.
+- Native adapter dùng URL ảnh mà Locket cung cấp; URL có thể đã chứa signed query/token tải ảnh. Nó được chuyển nguyên qua HTTPS tới máy riêng và host storage gốc để tải ảnh, không ghi log/lưu vào cơ sở dữ liệu. Chỉ ba hostname nguồn trong code được chấp nhận; DNS phải ra IP public và kết nối được pin tới IP đã kiểm tra, TLS vẫn xác minh hostname. Không redirect, URL tùy ý hoặc forward credential.
+- API base64 cho phép ảnh tổng hợp hoàn toàn offline. Xử lý trong RAM, loại EXIF/GPS, không ghi file ảnh. Output RAM tối đa bốn ảnh/16 MiB, TTL 120 giây và dọn mỗi hai giây. URL output là capability 256 bit: người trong LAN biết URL có thể xem tới khi hết hạn. Không có endpoint liệt kê ảnh. macOS swap nằm ngoài kiểm soát mã.
+- Model chỉ load safetensors/config local đã pin commit/hash; dependency được khóa bằng hash. Tắt HF/Transformers network/telemetry khi inference. Bước cài đặt tải package/model công khai có mạng; không có ảnh người dùng trong bước này. `.local-ai/` chứa runtime/model/token/khóa/proof và không được đưa lên GitHub.
+- Khi hook ảnh được thực thi, lỗi hoặc timeout được trả về app, không chủ động fall through sang AI cloud. Không đảm bảo trường hợp host bỏ qua hook, body vượt ngưỡng, MITM/module chưa chạy hoặc app đổi endpoint. Mã không biến toàn bộ traffic/capture/upload của Locket thành offline. Không thử ảnh nhạy cảm để xác minh tích hợp.
+- Photobooth đòi bốn ảnh; không lặp một ảnh rồi báo chụp bốn lần. Chưa chứng minh Locket thực sự gửi bốn URL hoặc chấp nhận URL kết quả LAN. Không báo app hoạt động chỉ từ test backend/model.
 
 ## Hai chế độ và thay đổi đã được chọn
 
@@ -31,7 +43,7 @@ GitHub nhận metadata mạng thông thường khi tải file Raw; không có re
 5. Chỉ cài CA Shadowrocket tự tạo, không key/profile từ người khác. Không bật skip verification hoặc làm giả trạng thái Trusted Entitlements. Dừng nếu trust/signature verification thất bại.
 6. Hoàn thành [IOS-CHECKLIST.md](tests/IOS-CHECKLIST.md) trên cấu hình thử riêng; không nhập tài khoản ngân hàng khi MITM bật.
 
-Manifest kiểm tra tập file và nội dung; phát hiện file sửa/thiếu/thêm/symlink. Bỏ qua `.git`, `.lab-tls`, `dist`, `node_modules`, `.DS_Store` và chính manifest. Không chạy mã lạ trong thư mục bị bỏ qua. Verifier không có chế độ reset baseline.
+Manifest kiểm tra tập file và nội dung; phát hiện file sửa/thiếu/thêm/symlink. Bỏ qua `.git`, `.lab-tls`, `.local-ai`, `__pycache__`, `dist`, `node_modules`, `.DS_Store` và chính manifest. Model có manifest kiểm tra riêng. Không chạy mã lạ trong thư mục bị bỏ qua. Verifier không có chế độ reset baseline.
 
 SHA-256 không chứng minh tác giả khi kẻ khác có thể sửa cả source/verifier/manifest. Cần tin cậy commit/baseline, có thể đối chiếu ngoài băng hoặc dùng commit đã ký. Pin commit cố định nguồn tải, không ngăn người dùng/host sửa bản đã tải. Comment hash là kiểm tra trước cài, **không phải SRI runtime** của Shadowrocket. Tạo manifest mới chỉ sau khi review thay đổi hợp lệ, không để che lỗi integrity.
 

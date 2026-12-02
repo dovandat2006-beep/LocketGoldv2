@@ -1,4 +1,4 @@
-/* Locket Personal Client v1.1.0. Local response overrides, not an App Store purchase. */
+/* Locket Personal Client v1.2.0. Local response overrides, not an App Store purchase. */
 (function () {
     "use strict";
 
@@ -108,7 +108,44 @@
         return value;
     }
 
-    function config(data) {
+    function localCatalog(entries) {
+        var specs = [
+            ["local_ai_watercolor", "AI Watercolor · Local", "paintbrush", 1],
+            ["local_ai_ink", "AI Ink · Local", "pencil.tip", 1],
+            ["local_pb_strip4", "Photobooth · 4-shot strip", "rectangle.split.1x2", 4],
+            ["local_pb_grid4", "Photobooth · 4-shot grid", "square.grid.2x2", 4]
+        ];
+        var filters = specs.map(function (spec) {
+            var filter = {
+                uid: spec[0], id: spec[0], name: spec[1], prompt: spec[0],
+                type: "normal", filterType: "normal", style: "normal",
+                icon: { sfSymbol: spec[2], emoji: "" },
+                colors: ["#D7B77A", "#F1E4CA"], captureButtonColors: ["#D7B77A", "#F1E4CA"],
+                textColor: "#28251F", requires_gold: false, requiresGold: false,
+                is_gold: false, isGold: false, unlocked: true, isUnlocked: true,
+                free: true, allowsTryFilter: true, captureCountHint: spec[3]
+            };
+            if (spec[3] === 4) filter.ptbFrameId = spec[0];
+            return filter;
+        });
+        var ids = specs.map(function (spec) { return spec[0]; });
+        var groups = [{ id: "local_private", title: { en: "On your Mac", vi: "Xử lý trên Mac" },
+            filterIds: ids, filter_ids: ids }];
+        var catalog = entry(entries, "camera_filter_config");
+        ["showFilterButton", "allowsCustomFilters", "sheetEnabled", "show_filter_button",
+            "allows_custom_filters", "sheet_enabled"].forEach(function (key) { catalog[key] = true; });
+        catalog.openSheetImmediately = false;
+        catalog.open_sheet_immediately = false;
+        catalog.pickerFilters = ids;
+        catalog.picker_filters = ids;
+        ["filterGroups", "filter_groups", "sheetFilters", "sheet_filters"].forEach(function (key) {
+            catalog[key] = groups;
+        });
+        ["remoteFilters", "remote_filters", "filters"].forEach(function (key) { catalog[key] = filters; });
+        entries.camera_filter_config = JSON.stringify(catalog);
+    }
+
+    function config(data, local) {
         // Do not fabricate a complete Remote Config snapshot from an empty NO_CHANGE response.
         if (!object(data.entries) || Object.keys(data.entries).length === 0 ||
                 (data.state !== undefined && data.state !== "UPDATE")) return false;
@@ -131,13 +168,14 @@
             "video_sound_enabled", "microphone_enabled", "camera_microphone_enabled"].forEach(function (name) {
             entries[name] = "true";
         });
+        if (local) localCatalog(entries);
         data.entries = entries;
         return true;
     }
 
     function transform(request, response, mode) {
         if (!request || typeof request.url !== "string" || /\s/.test(request.url) ||
-                (mode !== "request" && mode !== "response")) return {};
+                (mode !== "request" && mode !== "response" && mode !== "response-local")) return {};
         var url = request.url;
         var revenuecat = (request.method === "GET" && subscriberRoute.test(url)) ||
             (request.method === "POST" && receiptRoute.test(url));
@@ -151,7 +189,7 @@
         if (typeof body !== "string" || body.length === 0 || body.length > 524288) return {};
         var data = JSON.parse(body);
         if (!object(data)) return {};
-        var changed = revenuecat ? gold(data) : config(data);
+        var changed = revenuecat ? gold(data) : config(data, mode === "response-local");
         return changed ? { body: JSON.stringify(data) } : {};
     }
 

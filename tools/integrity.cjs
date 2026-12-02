@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
-const ignored = new Set(['.git', '.lab-tls', 'dist', 'node_modules', '.DS_Store', 'SHA256SUMS']);
+const ignored = new Set(['.git', '.lab-tls', '.local-ai', '__pycache__', 'dist', 'node_modules', '.DS_Store', 'SHA256SUMS']);
 
 function files(directory = root, prefix = '') {
     const result = [];
