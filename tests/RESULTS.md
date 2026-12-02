@@ -1,5 +1,12 @@
 # Báo cáo kiểm thử
 
+## Sửa catalog 1.2.1
+
+- Trước sửa: hai regression test thất bại — catalog được tạo nhưng picker gates vẫn disabled; URL dùng project number bị bỏ qua cả cache hook và response hook.
+- Metadata công khai `https://locket-4252a.firebaseapp.com/__/firebase/init.json` xác nhận project ID `locket-4252a`, project number `641029076083`. Chỉ lấy hai trường định danh, không giữ API key hoặc dữ liệu cá nhân.
+- Sau sửa: 54 kiểm thử tập trung PASS; giữ nguyên gate không liên quan, base mode không bật local picker, chỉ nhận đúng hai định danh của cùng project và từ chối số gần giống.
+- Toàn bộ JavaScript: **135/135 PASS**, gồm kiểm tra loopback và hồi quy bảo mật. Không chạy lại model vì backend/inference không đổi. Chưa có bằng chứng group hiển thị trong app iPhone hoặc hook Firebase thực tế đã được gọi.
+
 ## Bản riêng trên Mac 1.2.0
 
 Ngày: 02/12/2026. Mac ARM64, RAM 8 GB, Python 3.10.22, Pillow 11.3.0, Torch 2.8.0/MPS, Diffusers 0.36.0. Trọng số SD-Turbo được pin commit và kiểm tra đủ SHA-256, không dùng remote custom code.

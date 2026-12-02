@@ -1,11 +1,11 @@
-/* Locket Personal Client v1.2.0. Local response overrides, not an App Store purchase. */
+/* Locket Personal Client v1.2.1. Local response overrides, not an App Store purchase. */
 (function () {
     "use strict";
 
     var result = {};
     var subscriberRoute = /^https:\/\/api\.revenuecat\.com\/v1\/subscribers\/[^/?#\s]+$/;
     var receiptRoute = /^https:\/\/api\.revenuecat\.com\/v1\/receipts$/;
-    var configRoute = /^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch(?:\?[^#\s]*)?$/;
+    var configRoute = /^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/(?:locket-4252a|641029076083)\/namespaces\/firebase:fetch(?:\?[^#\s]*)?$/;
 
     function object(value) {
         return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -109,6 +109,11 @@
     }
 
     function localCatalog(entries) {
+        var gates = entry(entries, "feature_gates");
+        ["camera_filter_sheet", "camera_filters", "ai_filters"].forEach(function (name) {
+            gates[name] = "enabled";
+        });
+        entries.feature_gates = JSON.stringify(gates);
         var specs = [
             ["local_ai_watercolor", "AI Watercolor · Local", "paintbrush", 1],
             ["local_ai_ink", "AI Ink · Local", "pencil.tip", 1],

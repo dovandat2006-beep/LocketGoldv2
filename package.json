@@ -1,6 +1,6 @@
 {
   "name": "locket-personal-module",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Locket client module, private Mac Photobooth/local AI and synthetic lab",
   "engines": { "node": ">=22" },

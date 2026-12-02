@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1 — 2026-12-02
+
+- Sửa hook Firebase để nhận cả project ID `locket-4252a` và project number `641029076083`, xác minh từ metadata công khai của chính project. Vẫn giới hạn namespace `firebase:fetch`, không mở sang project khác.
+- Khi dùng chế độ local, bật ba gate `camera_filter_sheet`, `camera_filters`, `ai_filters` cùng catalog; bản base giữ nguyên các gate này.
+- Tái hiện hai lỗi bằng regression test trước khi sửa; thêm kiểm tra project number gần giống phải bị từ chối.
+- Không đổi backend/model/token/CA hoặc image hook. Chưa chứng minh UI hiển thị trên iPhone; còn cần kiểm tra fetch/cache và tương thích app thực tế.
+
 ## Sửa hướng dẫn — 2026-12-02
 
 - Thêm bước mở đúng thư mục dự án trước khi chạy lệnh cài đặt/runtime.

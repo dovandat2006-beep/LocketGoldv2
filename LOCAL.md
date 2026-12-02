@@ -1,4 +1,6 @@
-# Photobooth + AI trên máy riêng — 1.2.0
+# Photobooth + AI trên máy riêng — 1.2.1
+
+Bản 1.2.1 sửa route project Firebase dạng số và bật ba gate mở bộ lọc cùng catalog. Từ bản 1.2.0 chỉ cần cập nhật URL module/script và kiểm tra token vẫn được giữ; không tạo lại CA, venv hoặc tải lại model. UI trên iPhone vẫn chưa được xác nhận.
 
 Bạn đã chọn phương án 3: xử lý trên máy riêng, không gọi dịch vụ AI cloud. Backend chạy trên Mac, **không chạy model trong Shadowrocket/iPhone**. Mac phải đang bật, server đang chạy và iPhone cùng mạng riêng.
 

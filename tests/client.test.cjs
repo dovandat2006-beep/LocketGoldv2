@@ -161,6 +161,8 @@ const rejectedURLs = [
     'https://api.revenuecat.com/v1/subscribers/synthetic#fragment',
     'https://api.revenuecat.com/v1/subscribers/synthetic\n',
     'https://firebaseremoteconfig.googleapis.com/v1/projects/other-app/namespaces/firebase:fetch',
+    'https://firebaseremoteconfig.googleapis.com/v1/projects/6410290760830/namespaces/firebase:fetch',
+    'https://firebaseremoteconfig.googleapis.com/v1/projects/0641029076083/namespaces/firebase:fetch',
     'https://firebaseremoteconfig.googleapis.com/v1/projects/locket-4252a/namespaces/other:fetch',
     'https://firebaseremoteconfig.googleapis.com/v1/projects/locket-4252a/namespaces/firebase:fetch#fragment',
     'https://bank.example/v1/subscribers/synthetic',
@@ -256,6 +258,7 @@ test('client module has exact host scope, bounded scripts and owned pinned/local
         assert.equal(pattern.test(rcRequest().url), true);
         assert.equal(pattern.test(firebaseRequest().url), true);
         assert.equal(pattern.test(firebaseRequest().url + '?key=SYNTHETIC'), true);
+        assert.equal(pattern.test(firebaseRequest().url.replace('locket-4252a', '641029076083')), true);
         for (const url of rejectedURLs) assert.equal(pattern.test(url), false, url);
         assert.equal(fields.timeout, '3');
         if (fields.type === 'http-response') {
@@ -267,7 +270,7 @@ test('client module has exact host scope, bounded scripts and owned pinned/local
             assert.equal(fields.argument, 'request');
             assert.equal(fields['requires-body'], undefined);
         }
-        assert.match(fields['script-path'], /^(?:locket-client-1\.2\.0\.js|https:\/\/raw\.githubusercontent\.com\/dovandat2006-beep\/LocketGoldv2\/[0-9a-f]{40}\/scripts\/locket-client\.js)$/);
+        assert.match(fields['script-path'], /^(?:locket-client-1\.2\.1\.js|https:\/\/raw\.githubusercontent\.com\/dovandat2006-beep\/LocketGoldv2\/[0-9a-f]{40}\/scripts\/locket-client\.js)$/);
         paths.push(fields['script-path']);
     }
     assert.equal(paths[0], paths[1]);

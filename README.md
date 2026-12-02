@@ -1,4 +1,4 @@
-# Locket Personal Module 1.2.0
+# Locket Personal Module 1.2.1
 
 Bản Shadowrocket can thiệp **response phía client của Locket**, tương tự cơ chế trong module tham khảo bạn cung cấp. `Locket.module` hiện là bản client; bản giả lập ban đầu được giữ tại [LocketLab.module](LocketLab.module) và [LAB.md](LAB.md).
 
@@ -10,7 +10,7 @@ Theo lựa chọn 3, đã thêm **[LocketLocal.module](LocketLocal.module)** và
 
 - Với GET `/v1/subscribers/<id>` và POST `/v1/receipts` của `api.revenuecat.com`, chỉ sửa khi User-Agent bắt đầu bằng `Locket/`, `Locket ` hoặc đúng `Locket` (không phân biệt hoa thường). User-Agent khác/thiếu/trùng bị bỏ qua trước khi đọc response body. Đây là bộ lọc, không xác thực danh tính app.
 - Trong HTTP 200 có schema subscriber nhận diện được, chèn entitlement `Gold` và subscription `locket_1600_1y` vào JSON trả về client. Ngày hết hạn 2099 và `is_sandbox: true` chỉ là giá trị override trên máy; không có giao dịch, receipt hoặc transaction ID được tạo/gửi. Giữ nguyên Gold đang active/lifetime, sản phẩm khác và metadata.
-- Chỉ sửa Firebase Remote Config của `/v1/projects/locket-4252a/namespaces/firebase:fetch`. Cho phép query Firebase, không ghi lại URL/giá trị query. Nới các cờ và giới hạn video tương ứng thành 60 giây, bật cờ video/audio đã thấy trong nguồn tham khảo, giữ bitrate và thiết lập không liên quan.
+- Chỉ sửa Firebase Remote Config của project `locket-4252a` hoặc định danh số tương ứng `641029076083`, namespace `firebase:fetch`. Cho phép query Firebase, không ghi lại URL/giá trị query. Nới các cờ và giới hạn video tương ứng thành 60 giây, bật cờ video/audio đã thấy trong nguồn tham khảo, giữ bitrate và thiết lập không liên quan. Chế độ local bật thêm ba gate mở bộ lọc cùng catalog; bản base giữ nguyên các gate đó.
 - Request hook chỉ loại bỏ các cache validator phù hợp để có cơ hội nhận body mới. Không đọc/sửa request body. Khi phải trả lại headers, giữ nguyên Authorization/Cookie và header khác cho chính kết nối gốc; không lưu hoặc gửi chúng tới nơi khác.
 - HTTP lỗi, JSON/schema lạ, body trên 512 KiB, Firebase `NO_CHANGE` hoặc nested config hỏng: giữ nguyên, không tự sinh snapshot còn thiếu. Không đổi chữ ký RevenueCat, không tắt TLS/pinning hoặc giả kết quả xác minh.
 
@@ -40,7 +40,7 @@ Tên menu có thể khác tùy bản Shadowrocket. Nếu TLS, parser hoặc scri
 
 ### Cài script hoàn toàn cục bộ
 
-Chạy `npm run verify`, chép `scripts/locket-client.js` thành `locket-client-1.2.0.js` vào vùng script cục bộ mà app hỗ trợ. Trong bản module cài trên máy, thay cả hai `script-path` bằng đường dẫn file đó và so SHA-256 với dòng nguồn trong `SHA256SUMS`. Bản cài file không cần tải script từ GitHub. Nếu UI yêu cầu đường dẫn nội bộ đầy đủ, chọn file để lấy đường dẫn; không dùng đường dẫn macOS. Với LocketLocal.module, cài thêm `scripts/locket-local.js` thành `locket-local-1.2.0.js` và đổi hook ảnh tương ứng.
+Chạy `npm run verify`, chép `scripts/locket-client.js` thành `locket-client-1.2.1.js` vào vùng script cục bộ mà app hỗ trợ. Trong bản module cài trên máy, thay cả hai `script-path` bằng đường dẫn file đó và so SHA-256 với dòng nguồn trong `SHA256SUMS`. Bản cài file không cần tải script từ GitHub. Nếu UI yêu cầu đường dẫn nội bộ đầy đủ, chọn file để lấy đường dẫn; không dùng đường dẫn macOS. Với LocketLocal.module, cài thêm `scripts/locket-local.js` thành `locket-local-1.2.0.js` và đổi hook ảnh tương ứng.
 
 ## Kiểm tra trên máy tính
 

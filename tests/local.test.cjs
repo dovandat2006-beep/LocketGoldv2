@@ -42,6 +42,34 @@ test('local catalog adds four own presets while retaining client video configura
     assert.equal(base.entries.camera_filter_config, undefined, 'Base module does not enable the local image flow');
 });
 
+test('local catalog enables its picker gates while the base module preserves them', () => {
+    const data = JSON.parse(JSON.stringify(fixtures.firebase));
+    data.entries.feature_gates = JSON.stringify({ camera_filter_sheet: 'disabled',
+        camera_filters: 'disabled', ai_filters: 'disabled', unrelated_feature: 'disabled' });
+    const input = { method: 'POST', url: 'https://firebaseremoteconfig.googleapis.com/v1/projects/locket-4252a/namespaces/firebase:fetch' };
+    const response = { status: 200, body: JSON.stringify(data) };
+    for (const mode of ['response', 'response-local']) {
+        const entries = JSON.parse(runHook(input, response, { script: 'client', mode }).body).entries;
+        const gates = JSON.parse(entries.feature_gates);
+        for (const name of ['camera_filter_sheet', 'camera_filters', 'ai_filters']) {
+            assert.equal(gates[name], mode === 'response-local' ? 'enabled' : 'disabled');
+        }
+        assert.equal(gates.unrelated_feature, 'disabled');
+    }
+});
+
+test('Firebase project-number route applies both cache cleanup and local catalog', () => {
+    const input = { method: 'POST',
+        url: 'https://firebaseremoteconfig.googleapis.com/v1/projects/641029076083/namespaces/firebase:fetch?key=SYNTHETIC',
+        headers: { 'If-None-Match': 'synthetic', 'User-Agent': 'Firebase/Synthetic' } };
+    assert.deepEqual(runHook(input, undefined, { script: 'client', mode: 'request' }), {
+        headers: { 'User-Agent': 'Firebase/Synthetic' }
+    });
+    const result = runHook(input, { status: 200, body: JSON.stringify(fixtures.firebase) },
+        { script: 'client', mode: 'response-local' });
+    assert.deepEqual(JSON.parse(JSON.parse(result.body).entries.camera_filter_config).pickerFilters, ids);
+});
+
 test('local image request sends selected fields only to the fixed private processor', () => {
     const input = request({ filterId: 'local_ai_ink', imageUrl: source, userId: 'SYNTHETIC_PRIVATE_ID',
         secret: 'SYNTHETIC_APP_TOKEN', prompt: 'should not be forwarded' });
@@ -155,9 +183,14 @@ test('local module is complete, uses one Firebase response hook and no backend M
     assert.equal(hosts, '%APPEND% api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net');
     assert.doesNotMatch(hosts, /\*|locket-local\.test/);
     assert.equal(text.split('\n').filter(line => /type=http-response/.test(line)).length, 1);
+    for (const line of text.split('\n').filter(line => /^LocketClient(?:Cache|Response) = /.test(line))) {
+        const pattern = new RegExp(line.match(/pattern=([^,]+),argument=/)[1]);
+        assert.equal(pattern.test('https://firebaseremoteconfig.googleapis.com/v1/projects/641029076083/namespaces/firebase:fetch'), true);
+        assert.equal(pattern.test('https://firebaseremoteconfig.googleapis.com/v1/projects/6410290760830/namespaces/firebase:fetch'), false);
+    }
     assert.doesNotMatch(text, /\[Proxy|\[Host|\[Map Local|skip.*verify|youtube|openai|trycloudflare/i);
     for (const match of text.matchAll(/script-path=([^,\n]+)/g)) {
-        assert.match(match[1], /^(?:locket-(?:client|local)-1\.2\.0\.js|https:\/\/raw\.githubusercontent\.com\/dovandat2006-beep\/LocketGoldv2\/[0-9a-f]{40}\/scripts\/locket-(?:client|local)\.js)$/);
+        assert.match(match[1], /^(?:locket-client-1\.2\.1\.js|locket-local-1\.2\.0\.js|https:\/\/raw\.githubusercontent\.com\/dovandat2006-beep\/LocketGoldv2\/[0-9a-f]{40}\/scripts\/locket-(?:client|local)\.js)$/);
     }
 });
 
