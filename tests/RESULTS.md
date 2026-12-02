@@ -1,5 +1,19 @@
 # Báo cáo kiểm thử
 
+## Bản client 1.1.0 và hồi quy lab
+
+Môi trường: macOS, Node.js v26.3.0, OpenSSL hệ thống. Lệnh: `npm test` với quyền mở loopback. Kết quả cuối sẽ được ghi sau lần kiểm tra bản pin phát hành.
+
+- Test client dùng response/header tổng hợp; kiểm tra Gold client, giữ Gold active/lifetime, không xóa metadata/sản phẩm khác, giới hạn 60 và cờ audio.
+- Kiểm tra URL/phương thức/mode hook/UA, không đọc body app khác, validator đúng từng API, giữ header xác thực, JSON/schema lỗi/quá lớn, prototype property và callback đúng một lần.
+- Kiểm tra module chỉ có hai MITM hostname, không wildcard/YouTube/backend, script local có phiên bản hoặc Raw URL thuộc repo cá nhân và commit đầy đủ; comment digest phải khớp source.
+- API mạng/storage/log/notification bị đặt bẫy. Không gọi RevenueCat/Firebase/Locket thật, không chạy mã tham khảo. HTTPS integration vẫn chỉ dành cho server lab loopback.
+- User-Agent là selector có thể giả được; PASS không chứng minh cô lập TLS theo app. Người dùng đã chấp nhận hostname chung trên cấu hình thử riêng và tắt khi dùng app khác.
+
+Chưa có kết quả trên iPhone: loader, argument, parser, TLS, chữ ký SDK, Gold UI, quay/upload/playback 60 giây hoặc âm thanh đều PENDING. Photobooth/backend ghép ảnh không triển khai; không có bằng chứng Gold server/giao dịch thật.
+
+## Bản lab 1.0.0 trước đó
+
 Ngày thực hiện: **02/12/2026** (Asia/Ho_Chi_Minh). Môi trường: macOS, Node.js **v26.3.0**, OpenSSL hệ thống. Không dùng iPhone hoặc app Locket trong phiên kiểm thử.
 
 Lệnh: `npm test`. Kết quả cuối: **81 tests, 81 pass, 0 fail, 0 skipped**.

@@ -6,6 +6,30 @@ Commit nguồn: ___ | SHA-256 script cài đặt: ___ | Kết luận: **PENDING*
 
 Không ghi serial, Apple ID, tài khoản, mật khẩu, token, cookie hoặc IP công khai. Điền PASS/FAIL kèm mô tả tổng hợp; đừng đánh dấu PASS dựa vào Node.js.
 
+## Bản client 1.1.0 — Locket.module
+
+Người dùng đã chọn thử trên cấu hình riêng và tắt trước khi dùng app khác. Không bật bản client cùng lab. Không kiểm tra bằng cách đăng nhập ngân hàng khi MITM đang bật.
+
+| Kiểm tra | Kết quả hiện tại | Tiêu chí |
+| --- | --- | --- |
+| Nạp module/script | PENDING | Hai hook request/response đúng argument; Raw script thuộc repo cá nhân, commit đầy đủ, hash đúng |
+| TLS và phạm vi | PENDING | Chỉ hai hostname đã nêu, DIRECT, không wildcard/proxy/skip verification |
+| Nhận diện app | PENDING | RevenueCat có User-Agent Locket đúng dạng; không ghi lại toàn bộ header/URL subscriber |
+| Chữ ký SDK | PENDING | Ghi nhận app chấp nhận hay từ chối response đã sửa; không tắt kiểm tra chữ ký |
+| Gold client | PENDING | So sánh UI bật/tắt; không coi badge là bằng chứng quyền server |
+| Gold đang active | PENDING | Không thay quyền/ngày hạn hiện có |
+| Cấu hình đầy đủ | PENDING | Firebase đúng project/namespace; `NO_CHANGE` không bị biến thành snapshot thiếu |
+| Video capture 60 giây | PENDING | Thử nội dung tổng hợp không nhạy cảm, đo duration thực tế; cờ 60 chưa đủ chứng minh |
+| Upload/playback 60 giây | PENDING | Ghi kết quả server và phát lại từ nội dung thử; không chỉ nhìn timer |
+| Âm thanh | PENDING | Quyền microphone hợp lệ, có audio track và phát lại được trên nội dung thử |
+| Lỗi mạng/JSON | PENDING | App/host không crash; lỗi không biến thành success |
+| Không đích phụ | PENDING | Không backend AI/YouTube/OpenAI/tunnel; không có request outbound do JS |
+| Hoàn tất thử nghiệm | PENDING | Tắt/chuyển cấu hình trước khi dùng app khác; ghi nhận cache có thể còn sau khi tắt |
+
+Photobooth/backend ghép ảnh không được triển khai trong bản client này.
+
+## Bản lab 1.0.0 — LocketLab.module
+
 | Kiểm tra | Kết quả hiện tại | Tiêu chí |
 | --- | --- | --- |
 | Parse module | PENDING | Không có lỗi cú pháp, tên script và tùy chọn đúng trong UI |

@@ -1,0 +1,11 @@
+#!name=Locket Personal Lab 1.0.0
+#!desc=Local synthetic subscription lab only. No production Locket or RevenueCat interception.
+
+[Rule]
+DOMAIN,locket-lab.test,DIRECT
+
+[Script]
+LocketPersonalLab = type=http-response,pattern=^https://locket-lab\.test:8443/v1/scenarios/(free|active|trial|cancelled|expired|billing-grace|billing-expired|lifetime|unverified|server-denied|client-disabled|invalid-json|unavailable|disconnect)$,requires-body=1,max-size=16384,timeout=3,script-path=locket-personal-1.0.0.js
+
+[MITM]
+hostname = %APPEND% locket-lab.test

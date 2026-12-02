@@ -1,0 +1,27 @@
+{
+  "revenuecat": {
+    "request_date": "2026-12-02T00:00:00.000Z",
+    "subscriber": {
+      "original_app_user_id": "synthetic-client-user",
+      "entitlements": {
+        "Other": { "product_identifier": "other_product", "expires_date": null }
+      },
+      "subscriptions": {
+        "other_product": { "is_sandbox": true, "expires_date": null }
+      },
+      "management_url": "https://apps.apple.com/account/subscriptions"
+    },
+    "synthetic_metadata": { "preserve": true }
+  },
+  "firebase": {
+    "state": "UPDATE",
+    "templateVersion": "synthetic-template-1",
+    "entries": {
+      "feature_gates": "{\"unrelated_feature\":\"enabled\",\"longer_video\":\"disabled\"}",
+      "camera": "{\"max_duration\":10,\"quality_mbps\":2.5,\"unknown_camera_setting\":true}",
+      "camera_roll": "{\"max_duration\":10,\"quality_mbps\":3}",
+      "unrelated_entry": "leave-me-alone",
+      "paywall_presentation_config": "{\"profile_banner\":true}"
+    }
+  }
+}

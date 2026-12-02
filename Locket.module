@@ -1,11 +1,14 @@
-#!name=Locket Personal Lab 1.0.0
-#!desc=Local synthetic subscription lab only. No production Locket or RevenueCat interception.
+#!name=Locket Personal Client 1.1.0
+#!desc=Gold and 60-second client overrides. Shared MITM hosts: isolated profile only. iOS unverified.
+# Script-SHA256=5fe43a3e3f4db9535648e69574d543e1520162ffa7f0827280d85e7cbf6acd91
 
 [Rule]
-DOMAIN,locket-lab.test,DIRECT
+DOMAIN,api.revenuecat.com,DIRECT
+DOMAIN,firebaseremoteconfig.googleapis.com,DIRECT
 
 [Script]
-LocketPersonalLab = type=http-response,pattern=^https://locket-lab\.test:8443/v1/scenarios/(free|active|trial|cancelled|expired|billing-grace|billing-expired|lifetime|unverified|server-denied|client-disabled|invalid-json|unavailable|disconnect)$,requires-body=1,max-size=16384,timeout=3,script-path=locket-personal-1.0.0.js
+LocketClientCache = type=http-request,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/locket-4252a/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=request,script-path=locket-client-1.1.0.js,timeout=3
+LocketClientResponse = type=http-response,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/locket-4252a/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=response,requires-body=1,max-size=524288,script-path=locket-client-1.1.0.js,timeout=3
 
 [MITM]
-hostname = %APPEND% locket-lab.test
+hostname = %APPEND% api.revenuecat.com, firebaseremoteconfig.googleapis.com

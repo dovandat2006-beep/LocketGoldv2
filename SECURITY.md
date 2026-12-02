@@ -1,44 +1,50 @@
-# Chính sách bảo mật — Locket Personal Lab
+# Chính sách bảo mật — Locket Personal Module 1.1.0
 
-## Phạm vi và dữ liệu
+## Hai chế độ và thay đổi đã được chọn
 
-Script chỉ đọc method/URL, HTTP status và body JSON tổng hợp trên `locket-lab.test:8443`. Không đọc request headers/body, password, token, cookie, media hoặc clipboard; không dùng storage, analytics, log hay notification. Các field lạ trong JSON không được echo vào kết quả dẫn xuất. Ngoài phạm vi, script dừng trước khi đọc body.
+`Locket.module` 1.1.0 can thiệp response thật phía client. `LocketLab.module` 1.0.0 chỉ mô phỏng trên `locket-lab.test`. Không bật đồng thời. Yêu cầu mới thay phạm vi chỉ-lab bằng client override tương tự nguồn tham khảo; người dùng đã xác nhận **cho phép hostname MITM dùng chung trên cấu hình thử riêng, tắt khi dùng app khác**.
 
-HTTPS server là chương trình cục bộ trả fixture tĩnh, không phải proxy. Nó không đọc payload request, không lưu tài khoản hoặc access log, không chuyển tiếp và không thực hiện request outbound. HTTP/TLS stack vẫn nhận địa chỉ kết nối và header để phục vụ request; metadata tồn tại tạm thời trong bộ nhớ, không được lưu bởi mã dự án. Chỉ gửi dữ liệu tổng hợp tới lab, không đưa dữ liệu thật vào endpoint.
+MITM bản client: chỉ `api.revenuecat.com` và `firebaseremoteconfig.googleapis.com`, không wildcard. Cả hai là hostname chung. Dù JS chỉ sửa RevenueCat nhận diện Locket và Firebase project cụ thể, TLS tới hostname đó của app khác vẫn có thể bị giải mã hoặc lỗi pinning. User-Agent không xác thực app và không tạo được cô lập theo ứng dụng. Không tuyên bố module vô ảnh hưởng tới ngân hàng/app RevenueCat khác ở tầng TLS. Tắt/chuyển cấu hình thử trước khi dùng app khác.
 
-Module không khai báo proxy; rule duy nhất cho lab dùng DIRECT. MITM chỉ thêm `locket-lab.test`, không wildcard và không có hostname RevenueCat/Locket/bank thật. `%APPEND%` giữ các thiết lập đang có: nó **không loại bỏ** wildcard hoặc proxy từ cấu hình khác. Vì vậy kiểm thử bằng cấu hình biệt lập và xem cấu hình hiệu lực sau khi merge. Không thể cam kết an toàn cho một cấu hình bên ngoài chưa được kiểm tra.
+`%APPEND%` giữ cấu hình sẵn có, không loại wildcard/proxy từ module khác. Xem cấu hình hiệu lực sau merge, dùng cấu hình thử không có module/proxy/subscription khác. Module khai báo DIRECT, không proxy ngoài hoặc tunnel.
 
-GitHub Raw chỉ được truy cập nếu bạn chủ động nhập module từ repository cá nhân. GitHub sẽ nhận metadata kết nối tải file thông thường; module/script không gửi dữ liệu ứng dụng lên GitHub. Cài file bằng AirDrop/Files để không cần tải Raw. Tắt đồng bộ iCloud và logging của Shadowrocket trong lab nếu cần giữ mọi artifact cục bộ; mã dự án không kiểm soát tính năng của host app/hệ điều hành.
+## Dữ liệu mà mã đọc
 
-## Ranh giới tin cậy
+Bản client đọc method/URL để chọn đúng endpoint; RevenueCat đọc tên các header và giá trị User-Agent để chọn Locket. Response hook đọc body JSON đăng ký/config khi HTTP 200 trong phạm vi. Body này có thể chứa user ID/metadata do server trả về: chỉ biến đổi trong bộ nhớ và trả lại chính app, không lưu bền vững, log, notification hoặc gửi sang máy khác.
 
-- CA Shadowrocket là quyền mạnh có thể giải mã các hostname được cấu hình. Chỉ tạo và tin cậy CA của chính bạn trên thiết bị thử nghiệm; không dùng certificate/key của repository khác.
-- CA lab ký leaf đúng SAN `locket-lab.test`. Chỉ import certificate công khai; giữ root/server private key tại máy tính. Không tắt kiểm tra certificate, hostname hoặc pinning. Nếu app thật dùng chữ ký/pinning, dự án không can thiệp.
-- Mã script không kiểm chứng mật mã nhãn `verification`; đây là fixture. Không được dùng mô hình này làm hệ thống phân quyền production.
-- Kiểm tra URL/schema là lớp bảo vệ độc lập; không thay thế cấu hình MITM đúng. Không thay `.test` bằng tên miền production.
-- Có catch lỗi parse/schema và `$done` đúng một lần trong host hợp lệ. Không thể bảo đảm Shadowrocket/iOS/Locket không crash trong mọi trường hợp chưa thử; mạng đứt trước hook thuộc trách nhiệm host.
+Request hook khi có validator cần bỏ sẽ sao chép các header còn lại cho cùng request, bao gồm Authorization/Cookie đang có. Không ghi chúng ra ngoài, không sửa thông tin xác thực hoặc đọc/sửa request body/receipt. Response hook không đọc Authorization/Cookie hoặc response headers. Runtime không có HTTP client/fetch/WebSocket/loader, eval hoặc mã làm rối. Không có cơ chế tải/xử lý ảnh, video, microphone, OpenAI, YouTube, backend AI hoặc analytics. Cờ audio không cấp quyền microphone của iOS.
 
-## Kiểm tra trước khi dùng
+Ngoài URL/schema/method/UA được nhận diện, JS giữ nguyên dữ liệu. HTTP lỗi/304, body hỏng/quá lớn hoặc nested Firebase JSON hỏng không bị biến thành success. Giới hạn body: client 512 KiB, lab 16 KiB. Không thêm receipt/transaction ID thật hoặc giả vào request, không sửa chữ ký RevenueCat, pinning hoặc xác minh TLS. Override Gold chỉ là JSON trên máy, không phải dữ liệu phân quyền production đáng tin cậy.
 
-1. Đọc toàn bộ `Locket.module`, `scripts/locket.js` và chương trình trong `tools/`. Bảo đảm script path là file cục bộ có phiên bản, không có nguồn từ bên khác.
-2. Lấy `SHA256SUMS` từ commit bạn đã kiểm tra qua kênh tin cậy. Chạy `npm run verify`, `npm test`, `git diff --check`. Không cần cài package.
-3. Hash phải khớp cả tập file, nội dung và tên file. Verifier từ chối file thêm, thiếu, sửa hoặc symlink trong nguồn được kiểm tra; bỏ qua `.git`, `.lab-tls`, `dist`, `node_modules`, `.DS_Store` và chính manifest. Không chạy mã tự thêm trong các thư mục bị bỏ qua.
-4. Kiểm tra bản JS cài đặt giống `scripts/locket.js` bằng SHA-256; không chỉ nhìn tên `1.0.0`. Không có cơ chế SRI runtime được dự án giả định trong Shadowrocket. Hash là kiểm tra **trước cài**, không khóa được file sau khi bạn/host sửa nó.
-5. Kiểm tra cấu hình hiệu lực chỉ có MITM `locket-lab.test`, Host mapping đúng IP LAN và DIRECT; không proxy chain, subscription hoặc module khác. Không mở cổng lab ra Internet.
-6. Đóng app cá nhân, thử chỉ bằng Safari và fixture; làm bảng kiểm iOS. Đừng đăng nhập, chụp ảnh, quay phim hoặc thu âm để kiểm tra mô hình này.
+Bản lab chỉ đọc method/URL, status và JSON tổng hợp; không đọc request headers/body hoặc response headers. HTTPS server lab trả fixture tĩnh, không phải proxy, không đọc payload request và không có access log/outbound. HTTP/TLS stack vẫn nhận metadata kết nối tạm thời trong bộ nhớ. Không đưa thông tin thật vào endpoint lab.
 
-SHA-256 không chứng minh tác giả nếu kẻ khác sửa cả nguồn, verifier và manifest. Commit SHA đầy đủ cố định nội dung; nguồn commit/baseline vẫn phải được bạn tin cậy, có thể đối chiếu ngoài băng hoặc dùng commit đã ký. Verifier cố ý không có chế độ tự cập nhật baseline: khi thay mã hợp lệ, review lại trước khi tạo manifest mới. Không ghi đè baseline chỉ để làm lỗi integrity biến mất.
+## Tải script và kiểm tra nguồn
 
-## Kiểm chứng không truyền dữ liệu
+Bản client phát hành chỉ tải script từ repository **của người dùng** `dovandat2006-beep/LocketGoldv2`, URL cố định bằng commit SHA đầy đủ. Không tải/thi hành script từ nguồn tham khảo. Mã runtime không tự tải script; Shadowrocket tải nguồn do `script-path` khai báo. Nếu muốn giữ việc cài hoàn toàn cục bộ, dùng hướng dẫn đổi cả hai script-path trong README.
 
-Kiểm thử tự động đặt bẫy API mạng/log/storage/notification trong host mô phỏng, kiểm tra source runtime không có API I/O/dynamic execution và kiểm tra guard URL. Kiểm thử HTTPS chỉ tạo kết nối loopback tới fixture. Đây là bằng chứng đối với **mã bàn giao**, không phải kiểm toán toàn bộ Shadowrocket hoặc traffic hệ điều hành.
+GitHub nhận metadata mạng thông thường khi tải file Raw; không có request gửi dữ liệu app tới GitHub từ JS. Shadowrocket/iOS có thể có logging, iCloud và thống kê độc lập: tắt các tính năng này trong cấu hình thử khi cần, không xuất capture có thông tin cá nhân. Không dùng private-repo PAT trong URL.
 
-Trên iPhone, dùng cấu hình lab biệt lập và LAN kiểm soát được. Sau khi cài file, có thể chặn WAN ở router cho thiết bị thử nghiệm và máy lab; lab phải tiếp tục hoạt động bằng Host mapping tĩnh. Quan sát bộ đếm/kết nối đích ở gateway hoặc firewall, không thu nội dung HTTPS hay đăng nhập tài khoản. Chỉ chấp nhận kết nối lab tới IP LAN:8443 trong thao tác kiểm thử; phân biệt traffic nền của hệ điều hành bằng so sánh bật/tắt module. Không xuất packet capture/log chứa dữ liệu cá nhân. Nếu thấy kết nối lạ phát sinh do module, dừng và kiểm tra bản mã/hash cùng các module/cấu hình đang bật. Chưa thực hiện kiểm tra packet trên iPhone trong workspace này.
+1. Đọc `Locket.module`, `scripts/locket-client.js`, `LocketLab.module`, script lab và chương trình trong `tools/`.
+2. Lấy `SHA256SUMS` từ commit đã kiểm tra qua nguồn tin cậy; chạy `npm run verify`, `npm test`. Không cần cài package.
+3. Kiểm tra cả hai hook cùng một URL script thuộc repo của bạn, commit đủ 40 ký tự hex, không có `main`, `latest`, URL nguồn khác hoặc tham số theo dõi.
+4. Đối chiếu SHA-256 comment trong module với source đã pin và dòng tương ứng trong manifest. Nếu cài file local, so hash sau khi chuyển sang thiết bị qua bản xuất lại khi UI hỗ trợ.
+5. Chỉ cài CA Shadowrocket tự tạo, không key/profile từ người khác. Không bật skip verification hoặc làm giả trạng thái Trusted Entitlements. Dừng nếu trust/signature verification thất bại.
+6. Hoàn thành [IOS-CHECKLIST.md](tests/IOS-CHECKLIST.md) trên cấu hình thử riêng; không nhập tài khoản ngân hàng khi MITM bật.
 
-## Xử lý sự cố và gỡ bỏ
+Manifest kiểm tra tập file và nội dung; phát hiện file sửa/thiếu/thêm/symlink. Bỏ qua `.git`, `.lab-tls`, `dist`, `node_modules`, `.DS_Store` và chính manifest. Không chạy mã lạ trong thư mục bị bỏ qua. Verifier không có chế độ reset baseline.
 
-Khi có lỗi: tắt module, tắt HTTPS Decryption của cấu hình lab, dừng server bằng Ctrl+C và chuyển về cấu hình trước. Không nới rộng MITM, thêm proxy hoặc bỏ xác minh TLS để chữa lỗi.
+SHA-256 không chứng minh tác giả khi kẻ khác có thể sửa cả source/verifier/manifest. Cần tin cậy commit/baseline, có thể đối chiếu ngoài băng hoặc dùng commit đã ký. Pin commit cố định nguồn tải, không ngăn người dùng/host sửa bản đã tải. Comment hash là kiểm tra trước cài, **không phải SRI runtime** của Shadowrocket. Tạo manifest mới chỉ sau khi review thay đổi hợp lệ, không để che lỗi integrity.
 
-Kết thúc thử nghiệm: xóa module/script lab, Host mapping, cấu hình lab và các profile CA lab/CA Shadowrocket đã tạo riêng cho thử nghiệm; tắt tin cậy CA tương ứng. Xóa `.lab-tls/` khi không còn cần khóa/chứng chỉ; không xóa CA đang phục vụ mục đích khác mà chưa kiểm tra. CA hết hạn không thay thế bước gỡ tin cậy/profile.
+## Bằng chứng không gửi dữ liệu
 
-Nếu phát hiện lỗi, lưu testcase tổng hợp cùng phiên bản iOS/Shadowrocket và hash nguồn, sửa tại bản local. Không đưa token, cookie, Apple ID, user ID thật, private key, media hoặc log cá nhân lên issue GitHub. Dự án cá nhân không có địa chỉ báo lỗi công khai được cấu hình sẵn.
+Test dùng dữ liệu tổng hợp và bẫy các API mạng/storage/log/notification của host. Source runtime bị kiểm tra API nguy hiểm, kiểu URL/method/UA, giới hạn body và callback đúng một lần. Test giữ nguyên Authorization/Cookie bằng canary tổng hợp và chứng minh response hook không đọc chúng. Không test nào gọi Locket/RevenueCat/Firebase thật.
+
+Đây là bằng chứng của mã, không phải kiểm toán toàn bộ Shadowrocket/iOS. Chưa đo packet trên iPhone. Kiểm tra trên mạng do bạn kiểm soát bằng metadata đích và so sánh bật/tắt; không thu payload, đăng nhập ngân hàng hoặc xuất token/media. Đích do module khai báo chỉ là hai API gốc và GitHub để nạp script. Traffic gốc của Locket vẫn tồn tại; module không kiểm soát chính sách dữ liệu của chính app. Test lab có thể chặn WAN và dùng Host mapping cục bộ.
+
+## Rollback và cache
+
+Nếu có lỗi, tắt HTTPS Decryption/module và chuyển về cấu hình thường. Không nới hostname, UA guard hoặc bỏ xác minh để ép hoạt động. Gold/config đã tải có thể còn trong cache của SDK/app; tắt module không lập tức xóa chúng. Đóng/mở app và để app làm mới qua kết nối bình thường; không xóa dữ liệu app vì có nguy cơ mất dữ liệu và không giả giao dịch để khôi phục cache.
+
+Sau thử nghiệm, gỡ module/script/config và profile CA đã tạo riêng nếu không còn cần. Không gỡ CA của mục đích khác mà chưa kiểm tra. Với lab, dừng server và xóa `.lab-tls/` khi không còn dùng khóa. CA hết hạn không thay thế gỡ profile/tin cậy.
+
+Báo lỗi bằng testcase tổng hợp, phiên bản iOS/Shadowrocket và hash. Không đăng URL subscriber, token, cookie, Apple ID, user ID thật, private key, media hoặc log đầy đủ lên GitHub/chat.

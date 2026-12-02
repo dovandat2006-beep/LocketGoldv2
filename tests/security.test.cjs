@@ -7,7 +7,7 @@ const { runHook, requestFor } = require('./harness.cjs');
 const fixtures = require('./fixtures/scenarios.json');
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'scripts/locket.js'), 'utf8');
-const moduleText = fs.readFileSync(path.join(root, 'Locket.module'), 'utf8');
+const moduleText = fs.readFileSync(path.join(root, 'LocketLab.module'), 'utf8');
 const line = moduleText.split('\n').find(line => line.startsWith('LocketPersonalLab = '));
 const parameters = Object.fromEntries(line.split(' = ')[1].split(',').map(item => {
     const index = item.indexOf('=');
