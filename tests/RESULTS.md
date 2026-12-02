@@ -2,7 +2,7 @@
 
 ## Bản client 1.1.0 và hồi quy lab
 
-Môi trường: macOS, Node.js v26.3.0, OpenSSL hệ thống. Lệnh: `npm test` với quyền mở loopback. Kết quả cuối sẽ được ghi sau lần kiểm tra bản pin phát hành.
+Môi trường: macOS, Node.js v26.3.0, OpenSSL hệ thống. Lệnh: `npm test` với quyền mở loopback. **Bản module đã pin script: 120 tests, 120 pass, 0 fail, 0 skipped** (39 ca client mới và 81 ca hồi quy).
 
 - Test client dùng response/header tổng hợp; kiểm tra Gold client, giữ Gold active/lifetime, không xóa metadata/sản phẩm khác, giới hạn 60 và cờ audio.
 - Kiểm tra URL/phương thức/mode hook/UA, không đọc body app khác, validator đúng từng API, giữ header xác thực, JSON/schema lỗi/quá lớn, prototype property và callback đúng một lần.

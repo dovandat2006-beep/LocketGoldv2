@@ -7,8 +7,8 @@ DOMAIN,api.revenuecat.com,DIRECT
 DOMAIN,firebaseremoteconfig.googleapis.com,DIRECT
 
 [Script]
-LocketClientCache = type=http-request,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/locket-4252a/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=request,script-path=locket-client-1.1.0.js,timeout=3
-LocketClientResponse = type=http-response,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/locket-4252a/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=response,requires-body=1,max-size=524288,script-path=locket-client-1.1.0.js,timeout=3
+LocketClientCache = type=http-request,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/locket-4252a/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=request,script-path=https://raw.githubusercontent.com/dovandat2006-beep/LocketGoldv2/a8d1e35fc28818dd7fc50d1f848883f8ae0a0228/scripts/locket-client.js,timeout=3
+LocketClientResponse = type=http-response,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/locket-4252a/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=response,requires-body=1,max-size=524288,script-path=https://raw.githubusercontent.com/dovandat2006-beep/LocketGoldv2/a8d1e35fc28818dd7fc50d1f848883f8ae0a0228/scripts/locket-client.js,timeout=3
 
 [MITM]
 hostname = %APPEND% api.revenuecat.com, firebaseremoteconfig.googleapis.com
