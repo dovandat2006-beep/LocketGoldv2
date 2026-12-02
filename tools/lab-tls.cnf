@@ -1,0 +1,20 @@
+# Public configuration only. Generated private keys belong in ignored .lab-tls/.
+[req]
+distinguished_name = dn
+prompt = no
+
+[dn]
+CN = locket-lab.test
+
+[root_ca]
+basicConstraints = critical,CA:TRUE,pathlen:0
+keyUsage = critical,keyCertSign,cRLSign
+subjectKeyIdentifier = hash
+
+[lab_server]
+basicConstraints = critical,CA:FALSE
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = DNS:locket-lab.test
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid,issuer

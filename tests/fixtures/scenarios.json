@@ -1,0 +1,406 @@
+{
+  "free": {
+    "lab": {
+      "schema": 1,
+      "simulation_only": true,
+      "scenario": "free",
+      "verification": "verified",
+      "client_capabilities": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      },
+      "server_policy": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      }
+    },
+    "request_date": "2026-12-02T00:00:00.000Z",
+    "subscriber": {
+      "original_app_user_id": "lab-user",
+      "entitlements": {},
+      "subscriptions": {}
+    }
+  },
+  "active": {
+    "lab": {
+      "schema": 1,
+      "simulation_only": true,
+      "scenario": "active",
+      "verification": "verified",
+      "client_capabilities": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      },
+      "server_policy": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      }
+    },
+    "request_date": "2026-12-02T00:00:00.000Z",
+    "subscriber": {
+      "original_app_user_id": "lab-user",
+      "entitlements": {
+        "lab_gold": {
+          "product_identifier": "lab_gold_monthly",
+          "purchase_date": "2026-12-01T00:00:00.000Z",
+          "expires_date": "2027-01-01T00:00:00.000Z"
+        }
+      },
+      "subscriptions": {
+        "lab_gold_monthly": {
+          "is_sandbox": true,
+          "period_type": "normal",
+          "unsubscribe_detected_at": null,
+          "billing_issues_detected_at": null,
+          "grace_period_expires_date": null
+        }
+      }
+    }
+  },
+  "trial": {
+    "lab": {
+      "schema": 1,
+      "simulation_only": true,
+      "scenario": "trial",
+      "verification": "verified",
+      "client_capabilities": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      },
+      "server_policy": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      }
+    },
+    "request_date": "2026-12-02T00:00:00.000Z",
+    "subscriber": {
+      "original_app_user_id": "lab-user",
+      "entitlements": {
+        "lab_gold": {
+          "product_identifier": "lab_gold_monthly",
+          "purchase_date": "2026-12-01T00:00:00.000Z",
+          "expires_date": "2027-01-01T00:00:00.000Z"
+        }
+      },
+      "subscriptions": {
+        "lab_gold_monthly": {
+          "is_sandbox": true,
+          "period_type": "trial",
+          "unsubscribe_detected_at": null,
+          "billing_issues_detected_at": null,
+          "grace_period_expires_date": null
+        }
+      }
+    }
+  },
+  "cancelled": {
+    "lab": {
+      "schema": 1,
+      "simulation_only": true,
+      "scenario": "cancelled",
+      "verification": "verified",
+      "client_capabilities": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      },
+      "server_policy": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      }
+    },
+    "request_date": "2026-12-02T00:00:00.000Z",
+    "subscriber": {
+      "original_app_user_id": "lab-user",
+      "entitlements": {
+        "lab_gold": {
+          "product_identifier": "lab_gold_monthly",
+          "purchase_date": "2026-12-01T00:00:00.000Z",
+          "expires_date": "2027-01-01T00:00:00.000Z"
+        }
+      },
+      "subscriptions": {
+        "lab_gold_monthly": {
+          "is_sandbox": true,
+          "period_type": "normal",
+          "unsubscribe_detected_at": "2026-12-01T12:00:00.000Z",
+          "billing_issues_detected_at": null,
+          "grace_period_expires_date": null
+        }
+      }
+    }
+  },
+  "expired": {
+    "lab": {
+      "schema": 1,
+      "simulation_only": true,
+      "scenario": "expired",
+      "verification": "verified",
+      "client_capabilities": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      },
+      "server_policy": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      }
+    },
+    "request_date": "2026-12-02T00:00:00.000Z",
+    "subscriber": {
+      "original_app_user_id": "lab-user",
+      "entitlements": {
+        "lab_gold": {
+          "product_identifier": "lab_gold_monthly",
+          "purchase_date": "2026-12-01T00:00:00.000Z",
+          "expires_date": "2026-12-01T12:00:00.000Z"
+        }
+      },
+      "subscriptions": {
+        "lab_gold_monthly": {
+          "is_sandbox": true,
+          "period_type": "normal",
+          "unsubscribe_detected_at": null,
+          "billing_issues_detected_at": null,
+          "grace_period_expires_date": null
+        }
+      }
+    }
+  },
+  "billing-grace": {
+    "lab": {
+      "schema": 1,
+      "simulation_only": true,
+      "scenario": "billing-grace",
+      "verification": "verified",
+      "client_capabilities": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      },
+      "server_policy": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      }
+    },
+    "request_date": "2026-12-02T00:00:00.000Z",
+    "subscriber": {
+      "original_app_user_id": "lab-user",
+      "entitlements": {
+        "lab_gold": {
+          "product_identifier": "lab_gold_monthly",
+          "purchase_date": "2026-12-01T00:00:00.000Z",
+          "expires_date": "2026-12-01T12:00:00.000Z"
+        }
+      },
+      "subscriptions": {
+        "lab_gold_monthly": {
+          "is_sandbox": true,
+          "period_type": "normal",
+          "unsubscribe_detected_at": null,
+          "billing_issues_detected_at": "2026-12-01T12:00:00.000Z",
+          "grace_period_expires_date": "2026-12-03T00:00:00.000Z"
+        }
+      }
+    }
+  },
+  "billing-expired": {
+    "lab": {
+      "schema": 1,
+      "simulation_only": true,
+      "scenario": "billing-expired",
+      "verification": "verified",
+      "client_capabilities": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      },
+      "server_policy": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      }
+    },
+    "request_date": "2026-12-02T00:00:00.000Z",
+    "subscriber": {
+      "original_app_user_id": "lab-user",
+      "entitlements": {
+        "lab_gold": {
+          "product_identifier": "lab_gold_monthly",
+          "purchase_date": "2026-12-01T00:00:00.000Z",
+          "expires_date": "2026-12-01T12:00:00.000Z"
+        }
+      },
+      "subscriptions": {
+        "lab_gold_monthly": {
+          "is_sandbox": true,
+          "period_type": "normal",
+          "unsubscribe_detected_at": null,
+          "billing_issues_detected_at": "2026-12-01T12:00:00.000Z",
+          "grace_period_expires_date": "2026-12-02T00:00:00.000Z"
+        }
+      }
+    }
+  },
+  "lifetime": {
+    "lab": {
+      "schema": 1,
+      "simulation_only": true,
+      "scenario": "lifetime",
+      "verification": "verified",
+      "client_capabilities": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      },
+      "server_policy": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      }
+    },
+    "request_date": "2026-12-02T00:00:00.000Z",
+    "subscriber": {
+      "original_app_user_id": "lab-user",
+      "entitlements": {
+        "lab_gold": {
+          "product_identifier": "lab_gold_monthly",
+          "purchase_date": "2026-12-01T00:00:00.000Z",
+          "expires_date": null
+        }
+      },
+      "subscriptions": {
+        "lab_gold_monthly": {
+          "is_sandbox": true,
+          "period_type": "normal",
+          "unsubscribe_detected_at": null,
+          "billing_issues_detected_at": null,
+          "grace_period_expires_date": null
+        }
+      }
+    }
+  },
+  "unverified": {
+    "lab": {
+      "schema": 1,
+      "simulation_only": true,
+      "scenario": "unverified",
+      "verification": "failed",
+      "client_capabilities": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      },
+      "server_policy": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      }
+    },
+    "request_date": "2026-12-02T00:00:00.000Z",
+    "subscriber": {
+      "original_app_user_id": "lab-user",
+      "entitlements": {
+        "lab_gold": {
+          "product_identifier": "lab_gold_monthly",
+          "purchase_date": "2026-12-01T00:00:00.000Z",
+          "expires_date": "2027-01-01T00:00:00.000Z"
+        }
+      },
+      "subscriptions": {
+        "lab_gold_monthly": {
+          "is_sandbox": true,
+          "period_type": "normal",
+          "unsubscribe_detected_at": null,
+          "billing_issues_detected_at": null,
+          "grace_period_expires_date": null
+        }
+      }
+    }
+  },
+  "server-denied": {
+    "lab": {
+      "schema": 1,
+      "simulation_only": true,
+      "scenario": "server-denied",
+      "verification": "verified",
+      "client_capabilities": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      },
+      "server_policy": {
+        "photobooth": false,
+        "video60": false,
+        "audio": false
+      }
+    },
+    "request_date": "2026-12-02T00:00:00.000Z",
+    "subscriber": {
+      "original_app_user_id": "lab-user",
+      "entitlements": {
+        "lab_gold": {
+          "product_identifier": "lab_gold_monthly",
+          "purchase_date": "2026-12-01T00:00:00.000Z",
+          "expires_date": "2027-01-01T00:00:00.000Z"
+        }
+      },
+      "subscriptions": {
+        "lab_gold_monthly": {
+          "is_sandbox": true,
+          "period_type": "normal",
+          "unsubscribe_detected_at": null,
+          "billing_issues_detected_at": null,
+          "grace_period_expires_date": null
+        }
+      }
+    }
+  },
+  "client-disabled": {
+    "lab": {
+      "schema": 1,
+      "simulation_only": true,
+      "scenario": "client-disabled",
+      "verification": "verified",
+      "client_capabilities": {
+        "photobooth": false,
+        "video60": false,
+        "audio": false
+      },
+      "server_policy": {
+        "photobooth": true,
+        "video60": true,
+        "audio": true
+      }
+    },
+    "request_date": "2026-12-02T00:00:00.000Z",
+    "subscriber": {
+      "original_app_user_id": "lab-user",
+      "entitlements": {
+        "lab_gold": {
+          "product_identifier": "lab_gold_monthly",
+          "purchase_date": "2026-12-01T00:00:00.000Z",
+          "expires_date": "2027-01-01T00:00:00.000Z"
+        }
+      },
+      "subscriptions": {
+        "lab_gold_monthly": {
+          "is_sandbox": true,
+          "period_type": "normal",
+          "unsubscribe_detected_at": null,
+          "billing_issues_detected_at": null,
+          "grace_period_expires_date": null
+        }
+      }
+    }
+  }
+}
