@@ -1,5 +1,10 @@
 # Changelog
 
+## Sửa hướng dẫn — 2026-12-02
+
+- Thêm bước mở đúng thư mục dự án trước khi chạy lệnh cài đặt/runtime.
+- Sửa manifest SHA-256 để khớp chính xác nội dung hướng dẫn được phát hành; không thay mã runtime/model.
+
 ## 1.2.0 — 2026-12-02
 
 - Theo lựa chọn xử lý hoàn toàn trên máy riêng, thêm `LocketLocal.module`, image hook, HTTPS backend LAN, Photobooth strip/grid bốn ảnh và SD-Turbo image-to-image chạy bằng Metal trên Mac.

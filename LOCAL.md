@@ -21,6 +21,27 @@ Không chuyển Authorization/Cookie/token Locket, user ID hoặc prompt tự do
 
 Khi image hook **được chạy**, lỗi cấu hình, schema, model, mạng hoặc timeout đều trả lỗi tổng hợp, không chủ động chuyển request sang AI cloud. Điều này không bảo vệ được trường hợp Shadowrocket không chạy hook, MITM chưa bật, host bỏ qua script vì body vượt ngưỡng 64 KiB, app đổi endpoint hoặc module bị tắt. Không dùng ảnh nhạy cảm để thử. Không tuyên bố kiểm soát toàn bộ traffic của app.
 
+## 0. Mở đúng thư mục dự án
+
+Tất cả lệnh bên dưới phải chạy tại thư mục chứa `package.json`, `local/` và `scripts/`. Terminal ở `~` đang đứng tại home; xem repository trong trình duyệt không tải mã về máy.
+
+Nếu dự án đã có: gõ `cd ` (có dấu cách), kéo thư mục dự án từ Finder vào Terminal, nhấn Enter rồi kiểm tra:
+
+```sh
+pwd
+ls package.json local/requirements.lock local/setup.py
+```
+
+Chỉ tiếp tục khi cả ba file được liệt kê. Nếu chưa có repository, chạy từng bước sau, dừng khi có lỗi:
+
+```sh
+git clone https://github.com/dovandat2006-beep/LocketGoldv2.git
+cd LocketGoldv2
+ls package.json local/requirements.lock local/setup.py
+```
+
+Lỗi `File not found: local/requirements.lock` hoặc `can't open file .../local/setup.py` thường là chưa vào đúng thư mục. Nếu đúng dự án đã có `.local-ai/venv/bin/python`, `.local-ai/model/model_index.json` và `.local-ai/tls/server.pem`, chuyển thẳng tới **mục 3 — Chạy backend**, không cần tạo lại môi trường hoặc tải model.
+
 ## 1. Runtime trên Mac
 
 Trong workspace này đã có `.local-ai/venv` và model. Nếu cài mới: cần Python 3.10/3.11 ARM64, OpenSSL và `uv` (hoặc pip trong venv). Không đổi Python hệ thống. Không dùng API key OpenAI, token Locket hoặc Hugging Face để chạy model công khai này.
