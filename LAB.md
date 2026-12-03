@@ -1,8 +1,8 @@
-# Locket Personal Module — Local Lab 1.0.0
+# Locket Personal Module — Local Lab 1.0.1
 
 Dự án nghiên cứu đăng ký bằng **dữ liệu giả lập**, dành cho Shadowrocket trên iOS. Module chỉ xử lý `https://locket-lab.test:8443/v1/scenarios/...`. Không chặn API thật của Locket/RevenueCat, không cấp Gold thật và không thay đổi giao dịch App Store.
 
-**Trạng thái bàn giao:** logic và HTTPS cục bộ đã có kiểm thử tự động; chưa chạy Shadowrocket/iPhone. Chưa chứng minh Gold, Photobooth, video 60 giây hoặc âm thanh hoạt động trong ứng dụng Locket. Xem [kết quả](tests/RESULTS.md) và [bảng kiểm iOS](tests/IOS-CHECKLIST.md).
+**Trạng thái bàn giao:** logic và HTTPS cục bộ đã có kiểm thử tự động; chưa chạy Shadowrocket/iPhone. Chưa chứng minh Gold, video 60 giây hoặc âm thanh hoạt động trong ứng dụng Locket. Xem [kết quả](tests/RESULTS.md) và [bảng kiểm iOS](tests/IOS-CHECKLIST.md).
 
 ## Các file
 
@@ -47,11 +47,10 @@ Chưa có binary, mã nguồn hay bản build được ủy quyền của Locket
 | Khả năng | Phần có thể nằm ở client | Phần có thể yêu cầu server | Bằng chứng hiện có |
 | --- | --- | --- | --- |
 | Gold | Badge, paywall, hiển thị UI theo entitlement/cache | Giao dịch và quyền tài khoản hợp lệ | Logic mô phỏng; chưa thử Locket |
-| Photobooth | Giao diện camera, ghép bố cục, feature flag | Rollout, hạn mức, chấp nhận nội dung | Chưa xác minh triển khai thực tế |
 | Video 60 giây | Timer, capture/encode, giới hạn bản build | Thời lượng/dung lượng, upload, xử lý media | Mô phỏng cờ `video60`; không quay video |
 | Âm thanh | Quyền microphone, audio session, track ghi âm | Chấp nhận track/codec, transcoding, phát lại | Mô phỏng cờ `audio`; không thu âm |
 
-Trang trợ giúp chính thức Locket có nêu “Longer videos”; nguồn đã đọc không xác nhận chính xác 60 giây, Photobooth hoặc âm thanh. Bảng trên là phân tách trách nhiệm có thể có, không khẳng định kiến trúc nội bộ Locket.
+Trang trợ giúp chính thức Locket có nêu “Longer videos”; nguồn đã đọc không xác nhận chính xác 60 giây hoặc âm thanh. Bảng trên là phân tách trách nhiệm có thể có, không khẳng định kiến trúc nội bộ Locket.
 
 ## Chạy kiểm thử trên máy tính
 
@@ -131,7 +130,7 @@ Không cần sửa hosts/DNS cho miền Locket thật hay RevenueCat. `.test` l�
 ## Cài module vào Shadowrocket
 
 1. Chạy `npm run verify`, kiểm tra [SECURITY.md](SECURITY.md). Tạo bản cài đặt cục bộ bằng các lệnh dưới đây.
-2. Chuyển hai file trong `dist/` sang iPhone qua AirDrop/Files. Lưu bản JS vào vùng script cục bộ mà Shadowrocket của bạn hỗ trợ, **đúng tên** `locket-personal-1.0.0.js`. Trong trình quản lý/editor script của cấu hình, kiểm tra file đọc được. File nằm trong Downloads chưa đồng nghĩa Shadowrocket truy cập được nó.
+2. Chuyển hai file trong `dist/` sang iPhone qua AirDrop/Files. Lưu bản JS vào vùng script cục bộ mà Shadowrocket của bạn hỗ trợ, **đúng tên** `locket-personal-1.0.1.js`. Trong trình quản lý/editor script của cấu hình, kiểm tra file đọc được. File nằm trong Downloads chưa đồng nghĩa Shadowrocket truy cập được nó.
 3. Config → Modules → New Module, dán nội dung `LocketLab.module`, lưu và bật trong cấu hình lab; hoặc dùng nút `+` để nhập Raw URL theo mục GitHub bên dưới. Module không tự tải script.
 4. Kiểm tra dòng script vẫn trỏ tới file cục bộ có phiên bản. Nếu bản app yêu cầu đường dẫn nội bộ đầy đủ, chọn file trong UI để lấy đường dẫn đó rồi sửa `script-path` trên **bản cài đặt**. Không dùng đường dẫn macOS và không mở rộng hostname khi gặp lỗi nạp script. Tên menu/vị trí file tùy bản Shadowrocket; bước này còn cần xác minh trên thiết bị.
 5. Cài profile `root.cer` của lab và bật tin cậy trong Settings → General → About → Certificate Trust Settings. Trong cấu hình Shadowrocket, vào HTTPS Decryption, tạo CA riêng của Shadowrocket, cài profile và bật tin cậy tương ứng. Đây là **hai CA khác nhau**: CA lab cho upstream HTTPS và CA Shadowrocket cho MITM. Không nhập khóa riêng vào module, không bật bỏ qua xác minh TLS. Nếu Shadowrocket không chấp nhận CA lab qua trust store của thiết bị, dừng kiểm thử và ghi FAIL; không tắt TLS verification.
@@ -139,9 +138,9 @@ Không cần sửa hosts/DNS cho miền Locket thật hay RevenueCat. `.test` l�
 
 ```sh
 mkdir -p dist
-cp scripts/locket.js dist/locket-personal-1.0.0.js
+cp scripts/locket.js dist/locket-personal-1.0.1.js
 cp LocketLab.module dist/LocketLab.module
-shasum -a 256 scripts/locket.js dist/locket-personal-1.0.0.js
+shasum -a 256 scripts/locket.js dist/locket-personal-1.0.1.js
 ```
 
 Hai digest JS phải giống nhau và khớp dòng `scripts/locket.js` trong baseline đáng tin cậy. Sau khi chuyển file, xuất/đọc lại bản script trên thiết bị để so hash khi UI cho phép; tên phiên bản đơn thuần không đảm bảo nội dung.
@@ -149,8 +148,8 @@ Hai digest JS phải giống nhau và khớp dòng `scripts/locket.js` trong bas
 ### Dấu hiệu kiểm thử thành công
 
 - Module tắt: `/v1/scenarios/active` trả `lab` và `subscriber` thô.
-- Module bật: cùng URL trả object có `lab_result.version = "1.0.0"`, `simulation_only = true` và Gold active. Thấy dữ liệu thô nghĩa là hook **chưa được chứng minh chạy**.
-- `/v1/scenarios/server-denied`: Gold true nhưng `usable_in_lab` false, `reason = "server_denied"` cho cả ba feature.
+- Module bật: cùng URL trả object có `lab_result.version = "1.0.1"`, `simulation_only = true` và Gold active. Thấy dữ liệu thô nghĩa là hook **chưa được chứng minh chạy**.
+- `/v1/scenarios/server-denied`: Gold true nhưng `usable_in_lab` false, `reason = "server_denied"` cho cả hai feature.
 - `/v1/scenarios/invalid-json`: body `{` giữ nguyên; `/unavailable` trong cùng prefix giữ HTTP 503; `/disconnect` báo lỗi mạng. Lỗi mạng là kết quả mong đợi của fixture lỗi, không phải một response thành công.
 - Lần lượt thử các fixture ở bảng trên và điền [IOS-CHECKLIST.md](tests/IOS-CHECKLIST.md). Kết quả chỉ xác nhận lab, không xác nhận tính năng Locket thật.
 
@@ -166,7 +165,7 @@ npm test
 git add Locket.module LocketLab.module LAB.md scripts tests tools README.md SECURITY.md CHANGELOG.md package.json SHA256SUMS .gitignore .gitattributes
 git diff --cached --check
 git diff --cached
-git commit -m 'Add Locket Personal Lab 1.0.0'
+git commit -m 'Add Locket Personal Lab 1.0.1'
 git remote add origin git@github.com:YOUR_USER/YOUR_REPO.git
 git push -u origin HEAD
 git rev-parse HEAD
@@ -182,7 +181,7 @@ https://raw.githubusercontent.com/<YOUR_USER>/<YOUR_REPO>/<FULL_COMMIT_SHA>/Lock
 
 Trong Shadowrocket: Config → Modules → `+` → dán URL → Download → bật. Raw module vẫn trỏ tới script **cục bộ**, do đó phải làm bước chuyển JS ở trên. Không có URL của repository người khác trong module; link nguồn nghiên cứu trong README không được runtime gọi.
 
-## Chẩn đoán Photobooth, video 60 giây và âm thanh
+## Chẩn đoán video 60 giây và âm thanh
 
 | Triệu chứng | Kiểm tra trong lab | Giả thuyết cần xác minh trên app/bản build được phép |
 | --- | --- | --- |

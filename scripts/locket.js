@@ -1,4 +1,4 @@
-/* Locket Personal Lab v1.0.0 — ES5, local synthetic responses only. */
+/* Locket Personal Lab v1.0.1 — ES5, local synthetic responses only. */
 (function () {
     "use strict";
 
@@ -10,8 +10,7 @@
     }
 
     function flags(value) {
-        return object(value) && typeof value.photobooth === "boolean" &&
-            typeof value.video60 === "boolean" && typeof value.audio === "boolean";
+        return object(value) && typeof value.video60 === "boolean" && typeof value.audio === "boolean";
     }
 
     // Only accept canonical UTC timestamps; Date.parse alone normalizes bad dates.
@@ -102,13 +101,12 @@
         // Return ONLY derived synthetic fields; never echo unknown payload fields.
         return { body: JSON.stringify({
             lab_result: {
-                version: "1.0.0",
+                version: "1.0.1",
                 simulation_only: true,
                 scenario: match[1],
                 evaluated_at: data.request_date,
                 gold: { active: active, reason: reason },
                 features: {
-                    photobooth: feature(active, client.photobooth, server.photobooth),
                     video60: feature(active, client.video60, server.video60),
                     audio: feature(active, client.audio, server.audio)
                 }

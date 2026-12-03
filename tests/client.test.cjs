@@ -87,12 +87,45 @@ test('client applies 60-second and audio flags while preserving unrelated Fireba
     assert.deepEqual(fixtures.firebase, require('./fixtures/client.json').firebase);
 });
 
+test('video-only configuration preserves every unrelated gate and the native filter catalog', () => {
+    const original = clone(fixtures.firebase);
+    const gates = { video: 'disabled', camera_roll: 'disabled', longer_video: 'disabled',
+        app_icon_picker: 'disabled', camera_theme: 'disabled', long_captions: 'disabled',
+        unlimited_friends: 'disabled', profile_badge: 'disabled', remove_ads: 'disabled',
+        custom_widget_frames: 'disabled', streak_recovery: 'disabled', locket_views: 'disabled',
+        camera_filter_sheet: 'disabled', camera_filters: 'disabled', ai_filters: 'disabled' };
+    original.entries.feature_gates = JSON.stringify(gates);
+    original.entries.camera_filter_config = '{"filters":[{"id":"native-filter"}]}';
+    const result = JSON.parse(run(firebaseRequest(), responseFor(original)).body).entries;
+    const expected = { ...gates, video: 'enabled', camera_roll: 'enabled', longer_video: 'enabled' };
+    assert.deepEqual(JSON.parse(result.feature_gates), expected);
+    assert.equal(result.camera_filter_config, original.entries.camera_filter_config);
+    const minimal = JSON.parse(run(firebaseRequest(), responseFor({entries: {camera: '{}'}})).body).entries;
+    assert.equal(minimal.camera_filter_config, undefined);
+    assert.deepEqual(Object.keys(JSON.parse(minimal.feature_gates)).sort(), ['camera_roll', 'longer_video', 'video']);
+});
+
+test('retired image endpoints and local mode perform no reads or network activity', () => {
+    const response = {status: 200};
+    Object.defineProperty(response, 'body', { get() { assert.fail('Unexpected image/body access'); } });
+    for (const url of ['https://api.locketcamera.com/generateFilteredImage',
+        'https://us-central1-locket-4252a.cloudfunctions.net/generateFilteredImage',
+        'https://locket-local.test:9443/v1/images/compose']) {
+        assert.deepEqual(run({method: 'POST', url}, response), {});
+    }
+    assert.deepEqual(run(firebaseRequest(), response, 'response-local'), {});
+});
+
 test('client accepts Firebase API-key query without reading or exporting credentials', () => {
-    const request = firebaseRequest();
-    request.url += '?key=SYNTHETIC_PUBLIC_FIREBASE_KEY';
-    const output = run(request, responseFor(fixtures.firebase));
-    assert.ok(output.body);
-    assert.equal(output.body.includes('SYNTHETIC_PUBLIC_FIREBASE_KEY'), false);
+    for (const project of ['locket-4252a', '641029076083']) {
+        const request = firebaseRequest();
+        request.url = request.url.replace('locket-4252a', project) + '?key=SYNTHETIC_PUBLIC_FIREBASE_KEY';
+        const output = run(request, responseFor(fixtures.firebase));
+        assert.ok(output.body);
+        assert.equal(output.body.includes('SYNTHETIC_PUBLIC_FIREBASE_KEY'), false);
+        request.headers['X-Goog-If-None-Match'] = 'synthetic';
+        assert.deepEqual(run(request, undefined, 'request'), {headers: {'User-Agent': 'Firebase/Synthetic'}});
+    }
 });
 
 test('client cache hook removes validators case-insensitively and preserves other headers', () => {
@@ -185,7 +218,7 @@ test('client rejects incompatible methods and unknown/missing hook mode', () => 
         for (const method of ['PUT', 'PATCH', 'DELETE', 'HEAD']) {
             assert.deepEqual(run({ ...request, method }, responseFor(fixtures.revenuecat)), {});
         }
-        for (const mode of ['', 'unknown']) {
+        for (const mode of ['', 'unknown', 'response-local']) {
             assert.deepEqual(run(request, responseFor(fixtures.revenuecat), mode), {});
         }
     }
@@ -270,7 +303,7 @@ test('client module has exact host scope, bounded scripts and owned pinned/local
             assert.equal(fields.argument, 'request');
             assert.equal(fields['requires-body'], undefined);
         }
-        assert.match(fields['script-path'], /^(?:locket-client-1\.2\.1\.js|https:\/\/raw\.githubusercontent\.com\/dovandat2006-beep\/LocketGoldv2\/[0-9a-f]{40}\/scripts\/locket-client\.js)$/);
+        assert.match(fields['script-path'], /^(?:locket-client-1\.3\.0\.js|https:\/\/raw\.githubusercontent\.com\/dovandat2006-beep\/LocketGoldv2\/[0-9a-f]{40}\/scripts\/locket-client\.js)$/);
         paths.push(fields['script-path']);
     }
     assert.equal(paths[0], paths[1]);

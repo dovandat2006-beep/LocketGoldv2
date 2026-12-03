@@ -1,14 +1,14 @@
-#!name=Locket Personal Client 1.2.1
-#!desc=Gold and 60-second client overrides. Shared MITM hosts: isolated profile only. iOS unverified.
-# Script-SHA256=2109a9d2e2c784227e0e4b914e4e6adf8e61cf65789884d8f589106e645ea1de
+#!name=Locket Personal Video 1.3.0
+#!desc=60-second video/audio flags with client Gold. No image backend. Native timer depends on app. Isolated profile only.
+# Script-SHA256=27446231778dd57c74e45475b9b6b2dfa52fd2f68544fa340e51910c73c9e8a7
 
 [Rule]
 DOMAIN,api.revenuecat.com,DIRECT
 DOMAIN,firebaseremoteconfig.googleapis.com,DIRECT
 
 [Script]
-LocketClientCache = type=http-request,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/(locket-4252a|641029076083)/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=request,script-path=https://raw.githubusercontent.com/dovandat2006-beep/LocketGoldv2/a428eccea7015356db291e654c125a3da2cff4e0/scripts/locket-client.js,timeout=3
-LocketClientResponse = type=http-response,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/(locket-4252a|641029076083)/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=response,requires-body=1,max-size=524288,script-path=https://raw.githubusercontent.com/dovandat2006-beep/LocketGoldv2/a428eccea7015356db291e654c125a3da2cff4e0/scripts/locket-client.js,timeout=3
+LocketClientCache = type=http-request,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/(locket-4252a|641029076083)/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=request,script-path=locket-client-1.3.0.js,timeout=3
+LocketClientResponse = type=http-response,pattern=^https://(api\.revenuecat\.com/v1/(receipts|subscribers/[^/?#\s]+)|firebaseremoteconfig\.googleapis\.com/v1/projects/(locket-4252a|641029076083)/namespaces/firebase:fetch(\?[^#\s]*)?)$,argument=response,requires-body=1,max-size=524288,script-path=locket-client-1.3.0.js,timeout=3
 
 [MITM]
 hostname = %APPEND% api.revenuecat.com, firebaseremoteconfig.googleapis.com

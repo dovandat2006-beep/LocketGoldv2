@@ -6,12 +6,10 @@
       "scenario": "free",
       "verification": "verified",
       "client_capabilities": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       },
       "server_policy": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       }
@@ -30,12 +28,10 @@
       "scenario": "active",
       "verification": "verified",
       "client_capabilities": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       },
       "server_policy": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       }
@@ -68,12 +64,10 @@
       "scenario": "trial",
       "verification": "verified",
       "client_capabilities": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       },
       "server_policy": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       }
@@ -106,12 +100,10 @@
       "scenario": "cancelled",
       "verification": "verified",
       "client_capabilities": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       },
       "server_policy": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       }
@@ -144,12 +136,10 @@
       "scenario": "expired",
       "verification": "verified",
       "client_capabilities": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       },
       "server_policy": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       }
@@ -182,12 +172,10 @@
       "scenario": "billing-grace",
       "verification": "verified",
       "client_capabilities": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       },
       "server_policy": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       }
@@ -220,12 +208,10 @@
       "scenario": "billing-expired",
       "verification": "verified",
       "client_capabilities": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       },
       "server_policy": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       }
@@ -258,12 +244,10 @@
       "scenario": "lifetime",
       "verification": "verified",
       "client_capabilities": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       },
       "server_policy": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       }
@@ -296,12 +280,10 @@
       "scenario": "unverified",
       "verification": "failed",
       "client_capabilities": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       },
       "server_policy": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       }
@@ -334,12 +316,10 @@
       "scenario": "server-denied",
       "verification": "verified",
       "client_capabilities": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       },
       "server_policy": {
-        "photobooth": false,
         "video60": false,
         "audio": false
       }
@@ -372,12 +352,10 @@
       "scenario": "client-disabled",
       "verification": "verified",
       "client_capabilities": {
-        "photobooth": false,
         "video60": false,
         "audio": false
       },
       "server_policy": {
-        "photobooth": true,
         "video60": true,
         "audio": true
       }

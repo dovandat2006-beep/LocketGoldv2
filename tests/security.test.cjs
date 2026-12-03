@@ -56,7 +56,7 @@ test('module has exact MITM scope, direct lab route and versioned local script',
     assert.deepEqual(moduleText.match(/^hostname\s*=.*$/gm), ['hostname = %APPEND% locket-lab.test']);
     assert.match(moduleText, /^DOMAIN,locket-lab\.test,DIRECT$/m);
     assert.equal(moduleText.includes('*'), false);
-    assert.equal(parameters['script-path'], 'locket-personal-1.0.0.js');
+    assert.equal(parameters['script-path'], 'locket-personal-1.0.1.js');
     assert.equal(parameters.type, 'http-response');
     assert.equal(parameters['requires-body'], '1');
     assert.equal(parameters['max-size'], '16384');

@@ -26,7 +26,7 @@ for (const [scenario, [active, reason, featureReason]] of Object.entries(expecte
     test(`synthetic subscription: ${scenario}`, () => {
         const snapshot = JSON.stringify(fixtures[scenario]);
         const result = evaluate(fixtures[scenario]);
-        assert.equal(result.version, '1.0.0');
+        assert.equal(result.version, '1.0.1');
         assert.equal(result.simulation_only, true);
         assert.equal(result.scenario, scenario);
         assert.deepEqual(result.gold, { active, reason });
@@ -45,7 +45,7 @@ test('feature policy is independent for each capability', () => {
     data.lab.server_policy.video60 = false;
     data.lab.client_capabilities.audio = false;
     const result = evaluate(data);
-    assert.equal(result.features.photobooth.usable_in_lab, true);
+    assert.deepEqual(Object.keys(result.features).sort(), ['audio', 'video60']);
     assert.equal(result.features.video60.reason, 'server_denied');
     assert.equal(result.features.audio.reason, 'client_capability_missing');
 });

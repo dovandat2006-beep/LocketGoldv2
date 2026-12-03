@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 — 2026-12-03
+
+- Thu gọn bản client cho video 60 giây và cờ âm thanh. Theo lựa chọn người dùng, giữ Gold phía client để hỗ trợ điều kiện video; không tạo giao dịch hoặc quyền server.
+- Chỉ bật các gate `video`, `longer_video`, `camera_roll`; giữ nguyên gate và catalog gốc khác. Không tự mở tính năng Gold khác qua Firebase; entitlement Gold vẫn có thể ảnh hưởng UI do app quyết định.
+- Gỡ toàn bộ triển khai Photobooth/AI: module local, catalog, image hook, backend, model, dependency Python, test ảnh và hướng dẫn chạy. Xóa runtime/model/token/khóa/backend CA và gói cài ảnh cũ do dự án tạo trên Mac.
+- Chỉ còn hai hostname MITM dùng chung RevenueCat/Firebase; không cần Mac, token hoặc CA backend cho bản client. Cần gỡ module/profile/Host cũ trên iPhone thủ công.
+- Lab 1.0.1 chỉ mô phỏng video60/audio và trạng thái đăng ký; bỏ capability ảnh.
+- Chưa có cờ đếm ngược được xác minh trong nguồn tham khảo đã đọc. Không thêm khóa đoán; dùng timer native của Locket nếu app hỗ trợ. Bản mới cần kiểm tra capture/audio/timer/upload trên iPhone.
+
 ## 1.2.1 — 2026-12-02
 
 - Sửa hook Firebase để nhận cả project ID `locket-4252a` và project number `641029076083`, xác minh từ metadata công khai của chính project. Vẫn giới hạn namespace `firebase:fetch`, không mở sang project khác.

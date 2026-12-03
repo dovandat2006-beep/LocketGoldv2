@@ -3,8 +3,7 @@ const assert = require('node:assert/strict');
 
 // Load our local file as a normal CommonJS module. No eval, VM, remote loader or build step.
 function runHook(request, response, options = {}) {
-    const script = require.resolve(options.script === 'client' ? '../scripts/locket-client.js' :
-        options.script === 'local' ? '../scripts/locket-local.js' : '../scripts/locket.js');
+    const script = require.resolve(options.script === 'client' ? '../scripts/locket-client.js' : '../scripts/locket.js');
     const calls = [];
     let outbound = 0;
     const forbidden = () => { outbound++; throw new Error('Forbidden host API'); };
